@@ -5,6 +5,8 @@ MedSigLIP embeddings on 13 findings and five covariates (a linear structural cau
 pre-image decoding (EPD) then optimises the input tokens of a frozen, reconstruction-only decoder until the decoded image
 re-encodes to the edited embedding. Only the decoded change is added to the original image.
 
+**Trained decoder:** [huggingface.co/FelixNuetzel/epd-medsiglip-decoder](https://huggingface.co/FelixNuetzel/epd-medsiglip-decoder)
+
 There are two levels of reproduction:
 
 1. **Every number, table and figure of the paper from the included metrics** (CPU, seconds, no data access needed).
@@ -51,7 +53,7 @@ All three are computed by `scripts/pareto_figure.py` (`--intersect`) and `script
 | Impression section per image (`dicom_id,impression` CSV; text-conditioning baseline) | parsed from the MIMIC-CXR reports | `MIMIC_METADATA` |
 | CheXpert-v1.0 (validation set: external test set) | Stanford AIMI | `CHEXPERT_ROOT` |
 | MedSigLIP, RAD-DINO, RadEdit, PRISM, CheXOne, torchxrayvision weights | Hugging Face / pip (some gated; accept the licences) | HF cache |
-| Our decoder (optional; otherwise trained in step 1) | Hugging Face: `<user>/epd-medsiglip-decoder` | `$CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1/` |
+| Our decoder (optional; otherwise trained in step 1) | Hugging Face: [`FelixNuetzel/epd-medsiglip-decoder`](https://huggingface.co/FelixNuetzel/epd-medsiglip-decoder) | `$CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1/` |
 
 The paths are set by environment variables (`cfx/paths.py`):
 
@@ -80,7 +82,7 @@ python scripts/raddino_gap.py $CFX_RUNS/figures/raddino_gap.json            # re
 python scripts/raddino_gap.py $CFX_RUNS/figures/raddino_gap_chexpert.json chexpert
 
 # 1. decoder: download the trained one ...
-huggingface-cli download <user>/epd-medsiglip-decoder best_ema.pt --local-dir $CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1
+huggingface-cli download FelixNuetzel/epd-medsiglip-decoder best_ema.pt --local-dir $CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1
 #    ... or train it: RAE ViT-XL on frozen MedSigLIP tokens (stage 1: noise augmentation, 6 epochs; stage 2: tau 0 fine-tune)
 bash scripts/run_rae_ablation.sh medsiglip medsiglip    # -> $CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1/best_ema.pt
 
