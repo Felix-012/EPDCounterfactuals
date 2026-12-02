@@ -731,6 +731,9 @@ def ablation_table():
                                         ("DaViT classifier features", "DaViT classifier features")]),
         ("Direction estimator", "pareto_estimators_s248", [("ridge + cov. (ours), TTO", "joint ridge + covariates"), ("marginal (pattern-CAV), TTO", "marginal (pattern-CAV)"),
                                                            ("Procrustes (DiDAE), TTO", "Procrustes (DiDAE)"), ("projection (InterFaceGAN), TTO", "projection (InterFaceGAN)")]),
+        ("Adjustment set$^\\dagger$", "pareto_adjust_add", [("13 findings + 5 covariates (ours)", "13 findings + 5 covariates"), ("target + 5 covariates", "target + 5 covariates"),
+                                                           ("13 findings", "13 findings"), ("target only", "target only")])
+        if (DATA / "ablations/pareto_adjust_add_xrv.json").exists() else
         ("Adjustment set", "pareto_regress_s248", [("A: labels + 5 cov. (current)", "13 findings + 5 covariates"), ("B: target + 5 cov.", "target + 5 covariates"),
                                                     ("C: labels only", "13 findings"), ("D: target only", "target only"), ("E: labels + 13 cov.", "13 findings + 13 covariates")]),
         ("Effect", "pareto_graph", [("controlled direct effect (ours)", "controlled direct effect"), ("total effect along the report graph", "total effect (report graph)")]),
@@ -742,9 +745,11 @@ def ablation_table():
     ]
     t = ["\\begin{table}[t]\\centering\\small", "\\caption{Ablations (p19, add; 200-step EPD unless stated; each block compared on one strength grid). "
          "Reach on the XRV / RAD-DINO axis; leakage, unrelated XRV change and LPIPS at 25\\% of the real XRV effect. Times: optimisation per image (A100). --: not reached or not recorded."
-         + (" $^\\S$MIMIC validation split, final setting (four augmentations per step), strengths 1--16." if (DATA / "ablations/pareto_init_xrv.json").exists() else "") + "}"
-         "\\label{tab:ablations}", "\\setlength{\\tabcolsep}{4pt}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{llrrrrr}", "\\toprule",
-         "Block & Variant & Reach XRV & Reach RAD & Leak & Unrel. & LPIPS \\\\", "\\midrule"]
+         + (" $^\\S$MIMIC validation split, final setting (four augmentations per step), strengths 1--16." if (DATA / "ablations/pareto_init_xrv.json").exists() else "")
+         + (" $^\\dagger$Final setting (50 steps, four transformations per step), strengths 1--16; Bias: confounding bias (signed covariate shift towards the "
+            "training association, held-out RAD-DINO probes)." if (DATA / "ablations/pareto_adjust_add_xrv.json").exists() else "") + "}"
+         "\\label{tab:ablations}", "\\setlength{\\tabcolsep}{4pt}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{llrrrrrr}", "\\toprule",
+         "Block & Variant & Reach XRV & Reach RAD & Leak & Unrel. & LPIPS & Bias \\\\", "\\midrule"]
     for gi, (block, f, variants) in enumerate(groups):
         try:
             dx, dr = load(f"ablations/{f}_xrv.json"), load(f"ablations/{f}_raddino.json")
@@ -754,13 +759,39 @@ def ablation_table():
             if k not in dx:
                 continue
             t.append(f"{block if i == 0 else ''} & {name} & {fmt(reach(dx, k), 2)} & {fmt(reach(dr, k), 2) if k in dr else '--'} & "
-                     f"{fmt(at(dx, k, '|leak| RAD-DINO', 0.25))} & {fmt(at(dx, k, 'xrv unrelated |shift|', 0.25))} & {fmt(at(dx, k, 'lpips-alex to original', 0.25))} \\\\")
+                     f"{fmt(at(dx, k, '|leak| RAD-DINO', 0.25))} & {fmt(at(dx, k, 'xrv unrelated |shift|', 0.25))} & {fmt(at(dx, k, 'lpips-alex to original', 0.25))} & "
+                     f"{fmt(at(dx, k, 'confounding bias RAD-DINO', 0.25))} \\\\")
         if gi < len(groups) - 1:
             t.append("\\midrule")
     return t + ["\\bottomrule", "\\end{tabular}" + ("}" if any("resizebox" in x for x in t) else ""), "\\end{table}", ""]
 
 
 tex += ablation_table()
+
+
+def adjustment_table():
+    """Confounding bias of ours vs the target-only regression (scripts/adjustment_runs.sh): matched values and paired contrasts."""
+    if not (DATA / "contrasts/adjust-full-target-l0.25.json").exists():
+        return []
+    t = ["\\begin{table}[t]\\centering\\small", "\\caption{Confounding bias (held-out RAD-DINO probes: signed covariate shift towards the finding's association "
+         "in the training data, mean over the five covariates, in units of the real gaps) of our regression (13 findings + 5 covariates) and the target-only "
+         "regression, at matched XRV effect; paired difference with patient-bootstrap 95\\% interval (2{,}000 draws) and the findings significant after Holm "
+         "correction. Final setting.}\\label{tab:adjustment}", "\\begin{tabular}{llrrrrr}", "\\toprule",
+         "Data & Effect & Ours & Target only & Difference [95\\% CI] & $p$ & Holm \\\\", "\\midrule"]
+    for key, name in (("add", "p19, add"), ("remove", "p19, remove"), ("full", "full test set, add"), ("chexpert", "CheXpert, add")):
+        d = load(f"ablations/pareto_adjust_{key}_xrv.json")
+        for lv in (0.25, 0.5):
+            c = load(f"contrasts/adjust-{key}-target-l{lv}.json")
+            pr = c["primary result"]
+            holm = sum(1 for v in c["per target"].values() if (v.get("Holm p") or 1) < 0.05)
+            pval = "$<$0.002" if pr["p"] < 0.002 else f"{pr['p']:.3f}"
+            t.append(f"{name if lv == 0.25 else ''} & {int(lv * 100)}\\% & {fmt(at(d, '13 findings + 5 covariates (ours)', 'confounding bias RAD-DINO', lv))} & "
+                     f"{fmt(at(d, 'target only', 'confounding bias RAD-DINO', lv))} & {pr['difference']:+.4f} [{pr['95% CI'][0]:+.4f}, {pr['95% CI'][1]:+.4f}] & "
+                     f"{pval} & {holm}/{len(c['per target'])} \\\\")
+    return t + ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+
+
+tex += adjustment_table()
 
 
 def reversibility_table():

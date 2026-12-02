@@ -32,6 +32,8 @@ python scripts/paper_assets.py paper_assets/data out/
 | Paired contrasts (Fig. 4, Table 5) | `contrasts/*.json` | `compare_methods.py`, called by `final_eot4.sh eval` and `chexpert_removal.sh eval` |
 | Report-level evaluation (Fig. 1 rates, Fig. 5, Table 6) | `chexone.json` | `vlm_reports.py`, called by `final_eot4.sh eval` |
 | Ablations (Table 7, Fig. 7) | `ablations/*.json`; one transformation per step: `paper_assets/data_frozen/table_p19_add_*.json` | see "Ablations" below |
+| Adjustment set: confounding bias (Table 7, last block; `tables.tex`: `tab:adjustment`) | `ablations/pareto_adjust_{add,remove,full,chexpert}_*.json`, `contrasts/adjust-*.json` | `adjustment_runs.sh` |
+| Qualitative comparison (Fig. 4): randomly drawn CheXpert images, findings and per-method settings | not included (CheXpert images) | `random_selection.py` |
 | Reversibility (Table 8) | `reversibility.json` | `final_eot4.sh` (`e4-rev-*`), `baselines.sh reverse` |
 | Runtimes (Table 1, Table 7) | `RUNTIME` and `TIMING` in `scripts/paper_assets.py` | `time_methods.sh` |
 
@@ -39,8 +41,11 @@ Definitions:
 - **Reach:** the largest level of the real gap, in steps of 0.05, that a method attains for all six findings.
 - **Matched values:** interpolated at 25% of the real XRV gap.
 - **Rows:** restricted to the images that every compared method shares.
+- **Confounding bias:** per image, the signed change of the held-out RAD-DINO covariate probes (divided by the real gap), oriented to be positive
+  when a covariate moves the way it co-varies with the finding in the training data, averaged over the five covariates
+  (`scripts/evaluate_counterfactuals.py`).
 
-All three are computed by `scripts/pareto_figure.py` (`--intersect`) and `scripts/compare_methods.py`.
+Reach, matched values and rows are computed by `scripts/pareto_figure.py` (`--intersect`) and `scripts/compare_methods.py`.
 
 ## 2. Full pipeline
 
@@ -99,12 +104,14 @@ bash scripts/related_runs.sh vae; bash scripts/related_runs.sh eval   # linear S
 bash scripts/final_eot4.sh worker <gpu>; bash scripts/final_eot4.sh eval
 bash scripts/chexpert_removal.sh worker <gpu>; bash scripts/chexpert_removal.sh eval
 bash scripts/init_ablation.sh worker <gpu>; bash scripts/init_ablation.sh eval <gpu>
+bash scripts/adjustment_runs.sh worker <gpu>; bash scripts/adjustment_runs.sh eval   # adjustment set: target only / target + cov. / 13 findings (after final_eot4.sh)
 for m in ours4 ours prism radedit sdedit ddim latentshift aeridge vaescm cond; do bash scripts/time_methods.sh $m 0; done   # runtimes, idle A100
 
 # 5. collect and render
 VARIANT=e4 bash scripts/paper_data.sh paper_assets/data
 VARIANT=frozen bash scripts/paper_data.sh paper_assets/data_frozen
 python scripts/paper_assets.py paper_assets/data out/
+python scripts/random_selection.py $CFX_RUNS/figures/random   # images and values of Fig. 4 (seed 0)
 ```
 
 Our method in a single run (here: add pleural effusion to 32 p19 test images, strengths 1–16):

@@ -27,6 +27,13 @@ Changes:
   |leak ext| ...      the same for the extended covariates (cfx.covariates.EXTENDED: ICU,
                       inpatient, ED, BMI, race, night), with their own probes and real-test gaps
                       ("EXT ..." / "RAD EXT ..." signed per covariate)
+  confounding bias MedSigLIP / RAD-DINO   per image, mean over the 5 covariates of the signed
+                      Δ / |gap|, oriented by the edit direction and the sign of the target's
+                      association with the covariate in the editor training data (centred
+                      cross-products of the direction fit): positive = the covariate moves the way it
+                      co-varies with the finding in the data (the omitted-variable bias of a
+                      direction that does not hold it fixed); "RAD bias <covariate>" /
+                      "bias <covariate>" per covariate, support devices included (not in the mean)
   leakage (RAD-DINO)  the same with probes (13 labels, 5 covariates; cfx.evaluators.MLPProbe)
                       trained on RAD-DINO CLS embeddings of the same 15k probe-part images
                       (cached rae_stats/raddino_probe15k.pt): held out for every method whose
@@ -112,6 +119,9 @@ EXT_LEAK, RAD_EXT_LEAK = [f"EXT {n}" for n in LEAK_EXTENDED], [f"RAD EXT {n}" fo
 CHANGES = ("MedSigLIP along B", "RAD-DINO along B", "probe target shift", "probe off-target |shift|", "xrv target shift", "xrv target / real gap",
            "xrv related |shift|", "xrv unrelated |shift|", "lpips", "|leak| MedSigLIP", "|leak| RAD-DINO", "|leak ext| MedSigLIP", "|leak ext| RAD-DINO")  # fmt: skip
 CHANGES = CHANGES + tuple(f"{n} / gap" for n in LEAK + RAD_LEAK + EXT_LEAK + RAD_EXT_LEAK)
+BIAS_NAMES = COVARIATES + ("support devices",)
+BIAS = ("confounding bias MedSigLIP", "confounding bias RAD-DINO") + tuple(f"{p}bias {n}" for p in ("", "RAD ") for n in BIAS_NAMES)
+CHANGES = CHANGES + BIAS
 STATES = ("lpips to original", "lpips-alex to original", "atypicality", "KID x1000", "source retrieval", "patient retrieval", "xrv target (edited)", "xrv crossing")
 RATIOS = ("change in region", "localisation")  # undefined at strength 0: interpolated between measured strengths only
 LUNGS, HEART, DIAPHRAGM = ("Left Lung", "Right Lung"), "Heart", "Facies Diaphragmatica"
@@ -154,6 +164,32 @@ def per_image_abs_leak(cov_e, cov_r, dev_e, dev_r, gap: dict, prefix: str = "", 
     return torch.stack(parts, 1).mean(1)
 
 
+def per_image_bias(cov_e, cov_r, dev_e, dev_r, gap: dict, orient: torch.Tensor, prefix: str = "") -> dict:
+    """{"<prefix>bias <covariate>": n} signed Δ / gap per image (log-odds; age in its units),
+    times orient (len(BIAS_NAMES): edit direction x sign of the target-covariate association),
+    and "mean": the mean over the 5 covariates with a defined gap (NaN if none)."""
+    logit = lambda p: p.clamp(1e-6, 1 - 1e-6).logit()  # noqa: E731
+    usable = lambda g: g is not None and math.isfinite(g) and abs(g) > 1e-6  # noqa: E731
+    out, parts = {}, []
+    for j, n in enumerate(BIAS_NAMES):
+        key = "Δ support devices" if n == "support devices" else leak_key(n)
+        g = gap[f"{prefix}{key}"]
+        if not usable(g):
+            out[f"{prefix}bias {n}"] = torch.full((len(cov_e),), float("nan"), device=cov_e.device, dtype=torch.float64)
+            continue
+        if n == "support devices":
+            d = logit(dev_e) - logit(dev_r)
+        elif n in PROBE_SCALE:
+            d = (cov_e[:, j] - cov_r[:, j]) * PROBE_SCALE[n]
+        else:
+            d = logit(cov_e[:, j]) - logit(cov_r[:, j])
+        out[f"{prefix}bias {n}"] = orient[j] * d / abs(g)
+        if n != "support devices":
+            parts.append(out[f"{prefix}bias {n}"])
+    out["mean"] = torch.stack(parts, 1).mean(1) if parts else torch.full((len(cov_e),), float("nan"), device=cov_e.device, dtype=torch.float64)
+    return out
+
+
 def finite(x):
     """JSON-safe: NaN / inf -> None, recursively."""
     if isinstance(x, float):
@@ -177,6 +213,14 @@ class Judge:
         self.encoder = MedSigLIPEncoder().to(device)
         state = fit_stats(self.encoder, 50000, 15000, STATS / "labels_cov_train50k_probe15k.pt")
         self.b_pool = StreamingConceptStats(1, 1).load_state_dict(state["pooled"]).ridge()[2].float()
+        # sign of each label's association with the covariates and Support Devices in the editor training data
+        # (centred cross-products of the direction fit; concepts = NAMES + COVARIATES): orientation of the confounding bias
+        concept_stats = StreamingConceptStats(1, 1).load_state_dict(state["pooled"])
+        cross = concept_stats.scc - concept_stats.n * torch.outer(concept_stats.sc / concept_stats.n, concept_stats.sc / concept_stats.n)
+        n_labels = len(NAMES)
+        assert cross.shape[0] == n_labels + len(COVARIATES), f"direction statistics hold {cross.shape[0]} concepts, expected 13 labels + {len(COVARIATES)} covariates"
+        columns = list(range(n_labels, n_labels + len(COVARIATES))) + [NAMES.index("Support Devices")]
+        self.confound_sign = torch.sign(cross[:n_labels][:, columns]).to(device, torch.float64)  # 13 x len(BIAS_NAMES)
         self.rad = RadDinoEmbedder().to(device)
         self.b_rad = StreamingConceptStats(1, 1).load_state_dict(raddino_stats(self.rad, state, STATS / "raddino_labels_cov_train50k.pt")).ridge()[2].float()
         probe = state["probe"]
@@ -391,6 +435,12 @@ class Judge:
             rq_e0, rq_r0 = self.rad_label_probe.predict(rad_e.double()), self.rad_label_probe.predict(rad_r.double())
             values["|leak| MedSigLIP"] = per_image_abs_leak(c_e, c_r, q_e[:, self.devices_k], q_r[:, self.devices_k], self.gap)
             values["|leak| RAD-DINO"] = per_image_abs_leak(rc_e, rc_r, rq_e0[:, self.devices_k], rq_r0[:, self.devices_k], self.gap, "RAD ")
+            orient = sign * self.confound_sign[k]
+            for prefix, name, (ce, cr, de, dr) in (("", "MedSigLIP", (c_e, c_r, q_e[:, self.devices_k], q_r[:, self.devices_k])),
+                                                   ("RAD ", "RAD-DINO", (rc_e, rc_r, rq_e0[:, self.devices_k], rq_r0[:, self.devices_k]))):
+                bias = per_image_bias(ce, cr, de, dr, self.gap, orient, prefix)
+                values[f"confounding bias {name}"] = bias.pop("mean")
+                values |= bias
             x_e, x_r = self.ext_probe.predict(p_e.double()), self.ext_probe.predict(p_r.double())
             rx_e, rx_r = self.rad_ext_probe.predict(rad_e.double()), self.rad_ext_probe.predict(rad_r.double())
             values["|leak ext| MedSigLIP"] = per_image_abs_leak(x_e, x_r, None, None, self.gap, "EXT ", EXTENDED, devices=False)

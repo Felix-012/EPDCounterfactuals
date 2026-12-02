@@ -134,13 +134,16 @@ def main():
         ax.set_ylabel(LABELS.get(metric, metric), fontsize=9)
         ax.grid(alpha=0.25)
         ax.set_xlim(0, max(max(v["levels"], default=0) for v in summary.values()) * 1.08)
-        ax.set_ylim(bottom=0)
+        if "bias" in metric:  # signed: positive = with the training association (scripts/evaluate_counterfactuals.py)
+            ax.axhline(0, color="#999999", linewidth=0.8)
+        else:
+            ax.set_ylim(bottom=0)
         ax.tick_params(labelsize=8)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.04), ncol=min(4, len(labels)), fontsize=8, frameon=False)
-    note = "lower is better at a given strength; a curve ends where not all 6 targets reach the level"
+    note = "lower is better at a given strength (confounding bias: closer to 0); a curve ends where not all 6 targets reach the level"
     if args.not_independent:
         note += "; † gradient from the XRV family that defines the x-axis: not independently judged"
     fig.text(0.995, 0.005, note, ha="right", va="bottom", fontsize=7, color="#666666")

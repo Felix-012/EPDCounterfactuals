@@ -91,6 +91,12 @@ mkdir -p $OUT/ablations
 for f in encoders regress_s248 estimators_s248 graph text fine steps tto_variants_s8; do
   for a in xrv raddino; do [ -f $R/figures/pareto_${f}_$a.json ] && cp $R/figures/pareto_${f}_$a.json $OUT/ablations/; done
 done
+# adjustment set in the final setting (scripts/adjustment_runs.sh; e4 only): Pareto data and paired confounding-bias contrasts
+if [ $VARIANT = e4 ]; then
+  for p in add remove full chexpert; do for a in xrv raddino; do
+    [ -f $R/figures/pareto_adjust_${p}_$a.json ] && cp $R/figures/pareto_adjust_${p}_$a.json $OUT/ablations/; done; done
+  for d in $R/eval-adjust/*-l0.25 $R/eval-adjust/*-l0.5; do [ -f $d/comparison.json ] && cp $d/comparison.json $OUT/contrasts/adjust-$(basename $d).json; done
+fi
 # initialisation ablation (scripts/init_ablation.sh; validate split, eot4 setting, addition)
 for a in xrv raddino; do [ -f $R/eval-initabl/pareto_add_$a.json ] && cp $R/eval-initabl/pareto_add_$a.json $OUT/ablations/pareto_init_$a.json; done
 # CheXOne, per-image distributions, reversibility, mitigation: small summaries
