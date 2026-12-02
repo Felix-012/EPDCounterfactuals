@@ -1,0 +1,159 @@
+{
+ "Ours": {
+  "s=1": {
+   "lpips-alex to original": 0.04784965825577577,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.01744470822935303
+  },
+  "s=2": {
+   "lpips-alex to original": 0.044794630259275436,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.023201430061211187
+  },
+  "s=4": {
+   "lpips-alex to original": 0.05259631077448527,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.02628054904441039
+  },
+  "s=8": {
+   "lpips-alex to original": 0.08744580112397671,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": -0.036023270493994154
+  }
+ },
+ "RadEdit (masked)": {
+  "d=0.1": {
+   "lpips-alex to original": 0.11390235523382823,
+   "lpips-alex to original (reference)": 0.10474942624568939,
+   "xrv target shift": -0.004039273597300053
+  },
+  "d=0.2": {
+   "lpips-alex to original": 0.12516281132896742,
+   "lpips-alex to original (reference)": 0.10488905633489291,
+   "xrv target shift": -0.0028545797492067018
+  },
+  "d=0.3": {
+   "lpips-alex to original": 0.13878620167573294,
+   "lpips-alex to original (reference)": 0.10502296810348828,
+   "xrv target shift": 0.015183247004946073
+  },
+  "d=0.5": {
+   "lpips-alex to original": 0.17145492633183798,
+   "lpips-alex to original (reference)": 0.10558515787124634,
+   "xrv target shift": 0.0343280037244161
+  },
+  "d=0.7": {
+   "lpips-alex to original": 0.20473800847927728,
+   "lpips-alex to original (reference)": 0.10624372338255246,
+   "xrv target shift": 0.050036935756603874
+  }
+ },
+ "SDEdit": {
+  "d=0.1": {
+   "lpips-alex to original": 0.16550415505965552,
+   "lpips-alex to original (reference)": 0.16512714078028998,
+   "xrv target shift": -0.016933242014298838
+  },
+  "d=0.2": {
+   "lpips-alex to original": 0.2880886842807134,
+   "lpips-alex to original (reference)": 0.2849505345026652,
+   "xrv target shift": -0.027027261909097433
+  },
+  "d=0.3": {
+   "lpips-alex to original": 0.39116381605466205,
+   "lpips-alex to original (reference)": 0.37799033522605896,
+   "xrv target shift": -0.04561226504544417
+  },
+  "d=0.5": {
+   "lpips-alex to original": 0.40432291726271313,
+   "lpips-alex to original (reference)": 0.40467776358127594,
+   "xrv target shift": -0.11109645819912355
+  },
+  "d=0.7": {
+   "lpips-alex to original": 0.4911202937364578,
+   "lpips-alex to original (reference)": 0.464510902762413,
+   "xrv target shift": -0.11631527356803417
+  }
+ },
+ "DDIM inversion": {
+  "d=0.1": {
+   "lpips-alex to original": 0.09615701312820117,
+   "lpips-alex to original (reference)": 0.0752933919429779,
+   "xrv target shift": -0.007445866707712412
+  },
+  "d=0.2": {
+   "lpips-alex to original": 0.13723558684190115,
+   "lpips-alex to original (reference)": 0.08550775175293286,
+   "xrv target shift": -0.003458163390556971
+  },
+  "d=0.3": {
+   "lpips-alex to original": 0.18806247413158417,
+   "lpips-alex to original (reference)": 0.0991735892991225,
+   "xrv target shift": 0.001600046952565511
+  },
+  "d=0.5": {
+   "lpips-alex to original": 0.3016620526711146,
+   "lpips-alex to original (reference)": 0.1499203865726789,
+   "xrv target shift": -0.0008237287402153015
+  },
+  "d=0.7": {
+   "lpips-alex to original": 0.4208805461724599,
+   "lpips-alex to original (reference)": 0.20183349152406058,
+   "xrv target shift": 0.003975395734111468
+  }
+ },
+ "Latent Shift": {
+  "s=1": {
+   "lpips-alex to original": 0.005812396256563564,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.030559691445281107
+  },
+  "s=16": {
+   "lpips-alex to original": 0.34459837277730304,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": -0.22656488046050072
+  },
+  "s=2": {
+   "lpips-alex to original": 0.024239730400343735,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.07222759972016017
+  },
+  "s=4": {
+   "lpips-alex to original": 0.0774707601716121,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.04803147415320078
+  },
+  "s=8": {
+   "lpips-alex to original": 0.18339203794797262,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": -0.09954750599960487
+  }
+ },
+ "AE ridge + cov.": {
+  "s=1": {
+   "lpips-alex to original": 0.0011212984876086314,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.0013105444086249918
+  },
+  "s=16": {
+   "lpips-alex to original": 0.11501103018720944,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.009789945557713509
+  },
+  "s=2": {
+   "lpips-alex to original": 0.0032326860819011927,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.004260118817910552
+  },
+  "s=4": {
+   "lpips-alex to original": 0.009305815755700072,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.009287063924906155
+  },
+  "s=8": {
+   "lpips-alex to original": 0.030980995080123346,
+   "lpips-alex to original (reference)": 0.0,
+   "xrv target shift": 0.011746925922731558
+  }
+ }
+}

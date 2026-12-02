@@ -1,0 +1,3 @@
+# CheXOne report judge and RadGraph-XL parsing (scripts/vlm_reports.py, mine_concept_graph.py, extract_fine_concepts.py, text_*.py)
+-r requirements.txt
+radgraph==0.1.18

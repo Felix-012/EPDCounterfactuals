@@ -1,0 +1,8 @@
+# PRISM baseline (scripts/prism_baseline.py), separate environment with PRISM's pins
+torch==2.6.0
+diffusers==0.24.0
+transformers==4.37.2
+accelerate==1.16.0
+polars
+numpy
+pillow

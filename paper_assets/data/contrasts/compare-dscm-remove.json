@@ -1,0 +1,300 @@
+{
+ "level": 0.25,
+ "metric": "|leak| RAD-DINO",
+ "primary": "TTO|TTO optimised (residual)",
+ "versus": "DSCM|DSCM (Ribeiro 2023)",
+ "targets": [
+  "Pleural Effusion"
+ ],
+ "draws": 2000,
+ "primary result": {
+  "difference": 0.008182742586327521,
+  "95% CI": [
+   -0.04123332253620296,
+   0.037795761361459096
+  ],
+  "p": 0.7466266866566716,
+  "complete draws": 2000
+ },
+ "per target": {
+  "Pleural Effusion": {
+   "difference": 0.008182742586327521,
+   "95% CI": [
+    -0.04123332253620296,
+    0.037795761361459096
+   ],
+   "p": 0.7466266866566716,
+   "Holm p": 0.7466266866566716,
+   "complete draws": 2000
+  }
+ },
+ "secondary": {
+  "TTO|TTO init (residual)": {
+   "|leak| RAD-DINO": {
+    "difference": 0.061740229878905435,
+    "95% CI": [
+     0.02635212600015148,
+     0.08711178453631108
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1805
+   },
+   "xrv unrelated |shift|": {
+    "difference": 0.011505023796295701,
+    "95% CI": [
+     0.0044018540947787154,
+     0.02158187148810604
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1805
+   },
+   "xrv related |shift|": {
+    "difference": 0.00700961048168052,
+    "95% CI": [
+     0.0032508610687626,
+     0.014974041811631965
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion"
+    ],
+    "complete draws": 1989
+   },
+   "lpips-alex to original": {
+    "difference": 0.02026950919719641,
+    "95% CI": [
+     0.00880679688280493,
+     0.04215865078794513
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1805
+   },
+   "atypicality": {
+    "difference": 0.04765835449290005,
+    "95% CI": [
+     0.025199677232163317,
+     0.09492915890767173
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1805
+   },
+   "patient retrieval": {
+    "difference": -0.0336330201857293,
+    "95% CI": [
+     -0.0728957429419754,
+     0.0022112747933691716
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1805
+   },
+   "localisation": {
+    "difference": -0.034636865537899984,
+    "95% CI": [
+     -0.05525913634336627,
+     -0.012573539823011777
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 446
+   }
+  },
+  "DSCM|DSCM (Ribeiro 2023) (generated)": {
+   "|leak| RAD-DINO": {
+    "difference": -0.01327516999659023,
+    "95% CI": [
+     -0.04264104915394312,
+     0.03295899118819602
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "xrv unrelated |shift|": {
+    "difference": 0.004609099516853465,
+    "95% CI": [
+     -0.006726801986257668,
+     0.018902686774959022
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "xrv related |shift|": {
+    "difference": 1.8301638481005994e-05,
+    "95% CI": [
+     -0.007238745869379585,
+     0.008412236784690347
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "lpips-alex to original": {
+    "difference": 0.34509153719150637,
+    "95% CI": [
+     0.32289903838854644,
+     0.36797144641466345
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "atypicality": {
+    "difference": 0.019486544848397513,
+    "95% CI": [
+     -0.044549648622853794,
+     0.08622500883512868
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "patient retrieval": {
+    "difference": 0.000997871844134357,
+    "95% CI": [
+     0.0,
+     0.0196644965563961
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "localisation": {
+    "difference": null,
+    "95% CI": [
+     null,
+     null
+    ],
+    "targets": [],
+    "complete draws": 0
+   }
+  },
+  "DSCM|DSCM (Ribeiro 2023)": {
+   "|leak| RAD-DINO": {
+    "difference": -0.008182742586327521,
+    "95% CI": [
+     -0.0377957613614591,
+     0.04123332253620289
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "xrv unrelated |shift|": {
+    "difference": 0.004014035397621744,
+    "95% CI": [
+     -0.005803273245465302,
+     0.01715039238836134
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "xrv related |shift|": {
+    "difference": 0.007337050427944313,
+    "95% CI": [
+     -0.001768602352041541,
+     0.017644045776430427
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "lpips-alex to original": {
+    "difference": -0.013784205323760996,
+    "95% CI": [
+     -0.019299623420883972,
+     -0.0069086933295827
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "atypicality": {
+    "difference": -0.0058652447786819994,
+    "95% CI": [
+     -0.08447051636247027,
+     0.06719743149172107
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "patient retrieval": {
+    "difference": 0.000997871844134357,
+    "95% CI": [
+     0.0,
+     0.0196644965563961
+    ],
+    "targets": [
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "localisation": {
+    "difference": null,
+    "95% CI": [
+     null,
+     null
+    ],
+    "targets": [],
+    "complete draws": 0
+   }
+  }
+ }
+}

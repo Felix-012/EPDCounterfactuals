@@ -1,0 +1,1984 @@
+{
+ "majority": {
+  "arms": {
+   "erm": [
+    {
+     "acc cardiomegaly, effusion": 0.9435897469520569,
+     "acc cardiomegaly, no effusion": 0.571794867515564,
+     "acc no cardiomegaly, effusion": 0.2230769246816635,
+     "acc no cardiomegaly, no effusion": 0.728205144405365,
+     "mean group acc": 0.6166666708886623,
+     "worst group acc": 0.2230769246816635,
+     "auroc": 0.6534426364234056,
+     "auroc within effusion": 0.6476495726495727,
+     "auroc within no effusion": 0.7214727153188691,
+     "attribute gap (cardiomegaly)": 0.3165624141693115,
+     "attribute gap (no cardiomegaly)": 0.42371320724487305,
+     "attribute gap": 0.3701378107070923
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9384615421295166,
+     "acc cardiomegaly, no effusion": 0.6102564334869385,
+     "acc no cardiomegaly, effusion": 0.21282051503658295,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.6198718063533306,
+     "worst group acc": 0.21282051503658295,
+     "auroc": 0.6611998685075609,
+     "auroc within effusion": 0.6612984878369493,
+     "auroc within no effusion": 0.7190992767915845,
+     "attribute gap (cardiomegaly)": 0.29292672872543335,
+     "attribute gap (no cardiomegaly)": 0.40387770533561707,
+     "attribute gap": 0.3484022170305252
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9256410002708435,
+     "acc cardiomegaly, no effusion": 0.5538461804389954,
+     "acc no cardiomegaly, effusion": 0.2230769246816635,
+     "acc no cardiomegaly, no effusion": 0.7256410121917725,
+     "mean group acc": 0.6070512793958187,
+     "worst group acc": 0.2230769246816635,
+     "auroc": 0.6599975345167652,
+     "auroc within effusion": 0.6603090072320842,
+     "auroc within no effusion": 0.7249178172255095,
+     "attribute gap (cardiomegaly)": 0.3210667371749878,
+     "attribute gap (no cardiomegaly)": 0.4222118854522705,
+     "attribute gap": 0.37163931131362915
+    }
+   ],
+   "init": [
+    {
+     "acc cardiomegaly, effusion": 0.9307692050933838,
+     "acc cardiomegaly, no effusion": 0.5948718190193176,
+     "acc no cardiomegaly, effusion": 0.23589743673801422,
+     "acc no cardiomegaly, no effusion": 0.7128205299377441,
+     "mean group acc": 0.6185897476971149,
+     "worst group acc": 0.23589743673801422,
+     "auroc": 0.6623364562787639,
+     "auroc within effusion": 0.6622222222222223,
+     "auroc within no effusion": 0.722008547008547,
+     "attribute gap (cardiomegaly)": 0.304249107837677,
+     "attribute gap (no cardiomegaly)": 0.40815550088882446,
+     "attribute gap": 0.35620230436325073
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9333333373069763,
+     "acc cardiomegaly, no effusion": 0.5897436141967773,
+     "acc no cardiomegaly, effusion": 0.22564102709293365,
+     "acc no cardiomegaly, no effusion": 0.7487179636955261,
+     "mean group acc": 0.6243589855730534,
+     "worst group acc": 0.22564102709293365,
+     "auroc": 0.6592110453648915,
+     "auroc within effusion": 0.6627284681130835,
+     "auroc within no effusion": 0.7200427350427351,
+     "attribute gap (cardiomegaly)": 0.30539435148239136,
+     "attribute gap (no cardiomegaly)": 0.4136595129966736,
+     "attribute gap": 0.35952693223953247
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9051281809806824,
+     "acc cardiomegaly, no effusion": 0.5589743852615356,
+     "acc no cardiomegaly, effusion": 0.23333333432674408,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.6038461588323116,
+     "worst group acc": 0.23333333432674408,
+     "auroc": 0.6522559171597633,
+     "auroc within effusion": 0.6503846153846153,
+     "auroc within no effusion": 0.7133300460223537,
+     "attribute gap (cardiomegaly)": 0.31069058179855347,
+     "attribute gap (no cardiomegaly)": 0.40717387199401855,
+     "attribute gap": 0.358932226896286
+    }
+   ],
+   "null": [
+    {
+     "acc cardiomegaly, effusion": 0.9358974099159241,
+     "acc cardiomegaly, no effusion": 0.6025640964508057,
+     "acc no cardiomegaly, effusion": 0.23589743673801422,
+     "acc no cardiomegaly, no effusion": 0.7128205299377441,
+     "mean group acc": 0.621794868260622,
+     "worst group acc": 0.23589743673801422,
+     "auroc": 0.6618754109138725,
+     "auroc within effusion": 0.6595759368836291,
+     "auroc within no effusion": 0.725802103879027,
+     "attribute gap (cardiomegaly)": 0.30237823724746704,
+     "attribute gap (no cardiomegaly)": 0.40710651874542236,
+     "attribute gap": 0.3547423779964447
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9410256147384644,
+     "acc cardiomegaly, no effusion": 0.5948718190193176,
+     "acc no cardiomegaly, effusion": 0.21282051503658295,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.6166666708886623,
+     "worst group acc": 0.21282051503658295,
+     "auroc": 0.6593655489809336,
+     "auroc within effusion": 0.6661308349769888,
+     "auroc within no effusion": 0.7217784352399736,
+     "attribute gap (cardiomegaly)": 0.306337833404541,
+     "attribute gap (no cardiomegaly)": 0.42306259274482727,
+     "attribute gap": 0.36470021307468414
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9307692050933838,
+     "acc cardiomegaly, no effusion": 0.5794872045516968,
+     "acc no cardiomegaly, effusion": 0.25128206610679626,
+     "acc no cardiomegaly, no effusion": 0.7333333492279053,
+     "mean group acc": 0.6237179562449455,
+     "worst group acc": 0.25128206610679626,
+     "auroc": 0.6560938527284681,
+     "auroc within effusion": 0.6505292570677186,
+     "auroc within no effusion": 0.7199868507560815,
+     "attribute gap (cardiomegaly)": 0.30033451318740845,
+     "attribute gap (no cardiomegaly)": 0.40340712666511536,
+     "attribute gap": 0.3518708199262619
+    }
+   ],
+   "tto+upsample": [
+    {
+     "acc cardiomegaly, effusion": 0.9076923131942749,
+     "acc cardiomegaly, no effusion": 0.6794871687889099,
+     "acc no cardiomegaly, effusion": 0.30000001192092896,
+     "acc no cardiomegaly, no effusion": 0.6512820720672607,
+     "mean group acc": 0.6346153914928436,
+     "worst group acc": 0.30000001192092896,
+     "auroc": 0.6795110124917817,
+     "auroc within effusion": 0.6643556870479947,
+     "auroc within no effusion": 0.7214727153188691,
+     "attribute gap (cardiomegaly)": 0.20564019680023193,
+     "attribute gap (no cardiomegaly)": 0.3076081871986389,
+     "attribute gap": 0.2566241919994354
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9076923131942749,
+     "acc cardiomegaly, no effusion": 0.620512843132019,
+     "acc no cardiomegaly, effusion": 0.2769230902194977,
+     "acc no cardiomegaly, no effusion": 0.6538461446762085,
+     "mean group acc": 0.6147435978055,
+     "worst group acc": 0.2769230902194977,
+     "auroc": 0.6635330374753452,
+     "auroc within effusion": 0.6551972386587771,
+     "auroc within no effusion": 0.6992340565417489,
+     "attribute gap (cardiomegaly)": 0.24328333139419556,
+     "attribute gap (no cardiomegaly)": 0.3235183656215668,
+     "attribute gap": 0.28340084850788116
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9025641083717346,
+     "acc cardiomegaly, no effusion": 0.6589743494987488,
+     "acc no cardiomegaly, effusion": 0.29230770468711853,
+     "acc no cardiomegaly, no effusion": 0.6435897350311279,
+     "mean group acc": 0.6243589743971825,
+     "worst group acc": 0.29230770468711853,
+     "auroc": 0.6793228139381986,
+     "auroc within effusion": 0.6724260355029585,
+     "auroc within no effusion": 0.7145101906640369,
+     "attribute gap (cardiomegaly)": 0.2184203863143921,
+     "attribute gap (no cardiomegaly)": 0.3018108308315277,
+     "attribute gap": 0.2601156085729599
+    }
+   ],
+   "tto": [
+    {
+     "acc cardiomegaly, effusion": 0.9205127954483032,
+     "acc cardiomegaly, no effusion": 0.5692307949066162,
+     "acc no cardiomegaly, effusion": 0.2538461685180664,
+     "acc no cardiomegaly, no effusion": 0.728205144405365,
+     "mean group acc": 0.6179487258195877,
+     "worst group acc": 0.2538461685180664,
+     "auroc": 0.6601339579224195,
+     "auroc within effusion": 0.6506870479947403,
+     "auroc within no effusion": 0.725138067061144,
+     "attribute gap (cardiomegaly)": 0.30177760124206543,
+     "attribute gap (no cardiomegaly)": 0.40484803915023804,
+     "attribute gap": 0.35331282019615173
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9128205180168152,
+     "acc cardiomegaly, no effusion": 0.5564102530479431,
+     "acc no cardiomegaly, effusion": 0.2461538463830948,
+     "acc no cardiomegaly, no effusion": 0.7435897588729858,
+     "mean group acc": 0.6147435940802097,
+     "worst group acc": 0.2461538463830948,
+     "auroc": 0.655922090729783,
+     "auroc within effusion": 0.6619329388560158,
+     "auroc within no effusion": 0.7157232084155161,
+     "attribute gap (cardiomegaly)": 0.30223608016967773,
+     "attribute gap (no cardiomegaly)": 0.4069788455963135,
+     "attribute gap": 0.3546074628829956
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9153845906257629,
+     "acc cardiomegaly, no effusion": 0.528205156326294,
+     "acc no cardiomegaly, effusion": 0.2589743733406067,
+     "acc no cardiomegaly, no effusion": 0.764102578163147,
+     "mean group acc": 0.6166666746139526,
+     "worst group acc": 0.2589743733406067,
+     "auroc": 0.662827909270217,
+     "auroc within effusion": 0.6607988165680473,
+     "auroc within no effusion": 0.7273734385272846,
+     "attribute gap (cardiomegaly)": 0.30682218074798584,
+     "attribute gap (no cardiomegaly)": 0.4011940062046051,
+     "attribute gap": 0.35400809347629547
+    }
+   ],
+   "upsample": [
+    {
+     "acc cardiomegaly, effusion": 0.9128205180168152,
+     "acc cardiomegaly, no effusion": 0.6615384817123413,
+     "acc no cardiomegaly, effusion": 0.30512821674346924,
+     "acc no cardiomegaly, no effusion": 0.6307692527770996,
+     "mean group acc": 0.6275641173124313,
+     "worst group acc": 0.30512821674346924,
+     "auroc": 0.6641411900065746,
+     "auroc within effusion": 0.6442800788954635,
+     "auroc within no effusion": 0.7062984878369494,
+     "attribute gap (cardiomegaly)": 0.2127368450164795,
+     "attribute gap (no cardiomegaly)": 0.2987894117832184,
+     "attribute gap": 0.25576312839984894
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9076923131942749,
+     "acc cardiomegaly, no effusion": 0.6307692527770996,
+     "acc no cardiomegaly, effusion": 0.3205128312110901,
+     "acc no cardiomegaly, no effusion": 0.6589743494987488,
+     "mean group acc": 0.6294871866703033,
+     "worst group acc": 0.3205128312110901,
+     "auroc": 0.6694181459566075,
+     "auroc within effusion": 0.6530539119000658,
+     "auroc within no effusion": 0.7082741617357002,
+     "attribute gap (cardiomegaly)": 0.23975664377212524,
+     "attribute gap (no cardiomegaly)": 0.30357351899147034,
+     "attribute gap": 0.2716650813817978
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9205127954483032,
+     "acc cardiomegaly, no effusion": 0.6307692527770996,
+     "acc no cardiomegaly, effusion": 0.3384615480899811,
+     "acc no cardiomegaly, no effusion": 0.6666666865348816,
+     "mean group acc": 0.6391025707125664,
+     "worst group acc": 0.3384615480899811,
+     "auroc": 0.6607462195923735,
+     "auroc within effusion": 0.6414299802761341,
+     "auroc within no effusion": 0.705138067061144,
+     "attribute gap (cardiomegaly)": 0.24491500854492188,
+     "attribute gap (no cardiomegaly)": 0.308878093957901,
+     "attribute gap": 0.27689655125141144
+    }
+   ]
+  },
+  "audit": {
+   "erm-s0": {
+    "penalty": 0.01,
+    "probe R2 (held out)": 0.8899025718910506,
+    "probe spearman (held out)": 0.9440028694237986,
+    "response": {
+     "Atelectasis": 0.5074093404337316,
+     "Cardiomegaly": 1.1202393431118836,
+     "Consolidation": 0.3581188890017845,
+     "Edema": 1.0725594231784117,
+     "Enlarged Cardiomediastinum": 0.10959933872232519,
+     "Fracture": -0.15970573146364198,
+     "Lung Lesion": -0.4505973246840203,
+     "Lung Opacity": 0.4789019680320956,
+     "Pleural Effusion": 2.2443012123462136,
+     "Pleural Other": 0.24529315510974742,
+     "Pneumonia": 0.05408357615430594,
+     "Pneumothorax": 0.3775572940850714,
+     "Support Devices": 0.3110686850467645,
+     "AP view": 0.8896153691817396,
+     "recumbent": 0.9838075188925075,
+     "portable": 1.267428889403536,
+     "male": -0.06659183025751125,
+     "age": 3.8321444997276317,
+     "Pleural Effusion removed": -2.244301212346213
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 2.0034122405590824,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.619880437850952,
+     "flip rate": 0.72,
+     "probe-predicted change": -4.495404256691515,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.9908225536346436,
+     "flip rate": 0.47,
+     "probe-predicted change": 4.611882520525587,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9357799728874614
+   },
+   "erm-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8816103236723487,
+    "probe spearman (held out)": 0.9438466100942121,
+    "response": {
+     "Atelectasis": 0.5271368958538094,
+     "Cardiomegaly": 1.1214937228624138,
+     "Consolidation": 0.37175335110615937,
+     "Edema": 1.0453309750991124,
+     "Enlarged Cardiomediastinum": 0.10234885403362191,
+     "Fracture": -0.16645401801871237,
+     "Lung Lesion": -0.45660701215370375,
+     "Lung Opacity": 0.4612856748217266,
+     "Pleural Effusion": 2.217987298043737,
+     "Pleural Other": 0.205858271156053,
+     "Pneumonia": 0.0611189243746569,
+     "Pneumothorax": 0.34530057522270335,
+     "Support Devices": 0.3024735542197792,
+     "AP view": 0.7918486129680269,
+     "recumbent": 1.0612999544280897,
+     "portable": 1.320840415776337,
+     "male": -0.0872494981507256,
+     "age": 3.898864225377771,
+     "Pleural Effusion removed": -2.2179872980437363
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.97770816976373,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.654738426208496,
+     "flip rate": 0.7,
+     "probe-predicted change": -4.473380523598525,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.9928557872772217,
+     "flip rate": 0.53,
+     "probe-predicted change": 4.9766124130617815,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9272816335013556
+   },
+   "erm-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8882439313820654,
+    "probe spearman (held out)": 0.9460773249978015,
+    "response": {
+     "Atelectasis": 0.46320635685687467,
+     "Cardiomegaly": 1.1309467296869689,
+     "Consolidation": 0.4126354170561228,
+     "Edema": 1.1175302332256962,
+     "Enlarged Cardiomediastinum": 0.08756959597593654,
+     "Fracture": -0.1706816513949506,
+     "Lung Lesion": -0.4650143608163206,
+     "Lung Opacity": 0.49133722418796544,
+     "Pleural Effusion": 2.2422077371960247,
+     "Pleural Other": 0.2034715600180404,
+     "Pneumonia": 0.0662565699672506,
+     "Pneumothorax": 0.38602383786485245,
+     "Support Devices": 0.3463267393625321,
+     "AP view": 0.891209313554234,
+     "recumbent": 0.9696227030534206,
+     "portable": 1.3203408768965175,
+     "male": -0.15969442804860534,
+     "age": 3.997639153633884,
+     "Pleural Effusion removed": -2.242207737196026
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9825935902539278,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.7642898559570312,
+     "flip rate": 0.72,
+     "probe-predicted change": -4.562571218582076,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.089221239089966,
+     "flip rate": 0.51,
+     "probe-predicted change": 5.055273379940307,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.938181227587896
+   },
+   "init-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8758824320628131,
+    "probe spearman (held out)": 0.9398681850309356,
+    "response": {
+     "Atelectasis": 0.49569726918522994,
+     "Cardiomegaly": 1.141840847608755,
+     "Consolidation": 0.356942650634236,
+     "Edema": 1.0318491598972432,
+     "Enlarged Cardiomediastinum": 0.12045349805189161,
+     "Fracture": -0.15093299146983735,
+     "Lung Lesion": -0.47877230139246085,
+     "Lung Opacity": 0.4428147978399565,
+     "Pleural Effusion": 2.2045583684948333,
+     "Pleural Other": 0.20548089369099679,
+     "Pneumonia": 0.04393677998456154,
+     "Pneumothorax": 0.3761453487775873,
+     "Support Devices": 0.29816575033993975,
+     "AP view": 0.8713165162361391,
+     "recumbent": 1.0248400589785678,
+     "portable": 1.2703331772370006,
+     "male": -0.0974895510981334,
+     "age": 3.9677177431263972,
+     "Pleural Effusion removed": -2.204558368494834
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9307054683773348,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -2.534536838531494,
+     "flip rate": 0.46,
+     "probe-predicted change": -4.358017590709997,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 1.9920074939727783,
+     "flip rate": 0.33,
+     "probe-predicted change": 4.87604173940071,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8704039109400036
+   },
+   "init-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8690254360131406,
+    "probe spearman (held out)": 0.9393431890253718,
+    "response": {
+     "Atelectasis": 0.5214065208871329,
+     "Cardiomegaly": 1.1191220221854352,
+     "Consolidation": 0.38154302729711553,
+     "Edema": 1.0475425787016943,
+     "Enlarged Cardiomediastinum": 0.133598424202707,
+     "Fracture": -0.1582217172080017,
+     "Lung Lesion": -0.46571604994379967,
+     "Lung Opacity": 0.4544522535228198,
+     "Pleural Effusion": 2.16964077548153,
+     "Pleural Other": 0.20233336905045607,
+     "Pneumonia": 0.05398314477483188,
+     "Pneumothorax": 0.3189678705732335,
+     "Support Devices": 0.35094065401438507,
+     "AP view": 0.8035766555053441,
+     "recumbent": 1.0397589581271771,
+     "portable": 1.3339815861177553,
+     "male": -0.09063213700904085,
+     "age": 3.7784319249702856,
+     "Pleural Effusion removed": -2.1696407754815303
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9386990269788715,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -2.2643163204193115,
+     "flip rate": 0.4,
+     "probe-predicted change": -4.402163829851747,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.035911798477173,
+     "flip rate": 0.39,
+     "probe-predicted change": 4.85544940824942,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8441123054593438
+   },
+   "init-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8721698797124631,
+    "probe spearman (held out)": 0.9366021112717249,
+    "response": {
+     "Atelectasis": 0.49896891077109873,
+     "Cardiomegaly": 1.1412361461775453,
+     "Consolidation": 0.4159226009764453,
+     "Edema": 1.069161192796447,
+     "Enlarged Cardiomediastinum": 0.14817016086479662,
+     "Fracture": -0.16107825121815036,
+     "Lung Lesion": -0.4445116583612981,
+     "Lung Opacity": 0.4814485332548766,
+     "Pleural Effusion": 2.1752873726621704,
+     "Pleural Other": 0.22497695271153598,
+     "Pneumonia": 0.06310190929437126,
+     "Pneumothorax": 0.35341988151660564,
+     "Support Devices": 0.33643887553508234,
+     "AP view": 0.793586268696175,
+     "recumbent": 1.006497538091145,
+     "portable": 1.359884737411287,
+     "male": -0.10013848764437128,
+     "age": 3.954740476046225,
+     "Pleural Effusion removed": -2.1752873726621704
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.90607998173566,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -2.594395160675049,
+     "flip rate": 0.49,
+     "probe-predicted change": -4.339779827295575,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.02801513671875,
+     "flip rate": 0.34,
+     "probe-predicted change": 4.898238511056852,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.877305753422279
+   },
+   "null-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8865015759007377,
+    "probe spearman (held out)": 0.9454226760766413,
+    "response": {
+     "Atelectasis": 0.47555036275498574,
+     "Cardiomegaly": 1.145511902070118,
+     "Consolidation": 0.34991722775722306,
+     "Edema": 1.0400216913021505,
+     "Enlarged Cardiomediastinum": 0.08473367117069847,
+     "Fracture": -0.18005463256924104,
+     "Lung Lesion": -0.47888588429808393,
+     "Lung Opacity": 0.42835899233768227,
+     "Pleural Effusion": 2.2428368002599455,
+     "Pleural Other": 0.1304331156558704,
+     "Pneumonia": 0.041258510808302395,
+     "Pneumothorax": 0.34175929796082516,
+     "Support Devices": 0.2838310161466959,
+     "AP view": 0.921993879759503,
+     "recumbent": 0.9731938059808692,
+     "portable": 1.2236590655813684,
+     "male": -0.13730875697002978,
+     "age": 3.940000271464535,
+     "Pleural Effusion removed": -2.242836800259946
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9579340871158049,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.7558975219726562,
+     "flip rate": 0.74,
+     "probe-predicted change": -4.520359934232005,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.0541882514953613,
+     "flip rate": 0.5,
+     "probe-predicted change": 5.067840575816919,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9323539150423643
+   },
+   "null-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8861487682603157,
+    "probe spearman (held out)": 0.9441236222424823,
+    "response": {
+     "Atelectasis": 0.5035596738650567,
+     "Cardiomegaly": 1.0884132167860323,
+     "Consolidation": 0.3873043581072934,
+     "Edema": 1.057504290637713,
+     "Enlarged Cardiomediastinum": 0.11581597782931202,
+     "Fracture": -0.1697633998457712,
+     "Lung Lesion": -0.43374485113427425,
+     "Lung Opacity": 0.47199750338934554,
+     "Pleural Effusion": 2.2157047658448326,
+     "Pleural Other": 0.21153609265300863,
+     "Pneumonia": 0.06556545806477332,
+     "Pneumothorax": 0.3582534275766505,
+     "Support Devices": 0.3263390994076263,
+     "AP view": 0.8315123167292289,
+     "recumbent": 1.0233597644813017,
+     "portable": 1.3379232735465476,
+     "male": -0.06559276803293633,
+     "age": 3.632803680828143,
+     "Pleural Effusion removed": -2.215704765844832
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 2.0357201949343935,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.4987523555755615,
+     "flip rate": 0.69,
+     "probe-predicted change": -4.5169161956177675,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.0356006622314453,
+     "flip rate": 0.54,
+     "probe-predicted change": 4.948625109989361,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9281183008221828
+   },
+   "null-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8904954565311395,
+    "probe spearman (held out)": 0.9469219367559729,
+    "response": {
+     "Atelectasis": 0.4889957719424036,
+     "Cardiomegaly": 1.1123722987293285,
+     "Consolidation": 0.39041859126818484,
+     "Edema": 1.0454661133105767,
+     "Enlarged Cardiomediastinum": 0.10244397425233413,
+     "Fracture": -0.18641408529599066,
+     "Lung Lesion": -0.450286684119138,
+     "Lung Opacity": 0.4622215853490984,
+     "Pleural Effusion": 2.132143183041944,
+     "Pleural Other": 0.16366069900697633,
+     "Pneumonia": 0.06415856403958516,
+     "Pneumothorax": 0.3099132240407606,
+     "Support Devices": 0.3054103570071634,
+     "AP view": 0.9507247594849755,
+     "recumbent": 0.880045257669099,
+     "portable": 1.2195771374229283,
+     "male": -0.12214399083454437,
+     "age": 3.805360684236412,
+     "Pleural Effusion removed": -2.1321431830419444
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9167532178547668,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.5628724098205566,
+     "flip rate": 0.71,
+     "probe-predicted change": -4.291945905512316,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.7959463596343994,
+     "flip rate": 0.47,
+     "probe-predicted change": 4.781366755744663,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9334645144203613
+   },
+   "tto+upsample-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8053862234610576,
+    "probe spearman (held out)": 0.9127953210762827,
+    "response": {
+     "Atelectasis": 0.5063114712689688,
+     "Cardiomegaly": 1.4168421406659646,
+     "Consolidation": 0.4741620326422006,
+     "Edema": 1.3266475526530461,
+     "Enlarged Cardiomediastinum": 0.15319741291395111,
+     "Fracture": -0.1566904980037644,
+     "Lung Lesion": -0.5685145207109459,
+     "Lung Opacity": 0.5458570403392391,
+     "Pleural Effusion": 1.9818814063177483,
+     "Pleural Other": 0.18140170867346117,
+     "Pneumonia": 0.12900335035812577,
+     "Pneumothorax": 0.28979303451131394,
+     "Support Devices": 0.3374995744842828,
+     "AP view": 1.1976719975153662,
+     "recumbent": 1.1859890257740155,
+     "portable": 1.3896742086330784,
+     "male": -0.12925072632784096,
+     "age": 4.496525173286985,
+     "Pleural Effusion removed": -1.9818814063177488
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3988018491503904,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 4.027446269989014,
+     "flip rate": 0.14,
+     "probe-predicted change": -4.179603061973115,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -4.050168037414551,
+     "flip rate": 0.3,
+     "probe-predicted change": 4.330183976376468,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.7779777001255479
+   },
+   "tto+upsample-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8011072340091437,
+    "probe spearman (held out)": 0.9070046947812387,
+    "response": {
+     "Atelectasis": 0.4798551897785746,
+     "Cardiomegaly": 1.3485354137101933,
+     "Consolidation": 0.5161583908052793,
+     "Edema": 1.3128431087592056,
+     "Enlarged Cardiomediastinum": 0.14607386022302024,
+     "Fracture": -0.19154726858982002,
+     "Lung Lesion": -0.5563449098644765,
+     "Lung Opacity": 0.571416326430492,
+     "Pleural Effusion": 1.9595344937163848,
+     "Pleural Other": 0.17270971719518668,
+     "Pneumonia": 0.12283350799707347,
+     "Pneumothorax": 0.2464626179318783,
+     "Support Devices": 0.46664603586196324,
+     "AP view": 1.2559296794583974,
+     "recumbent": 1.1380333781306464,
+     "portable": 1.4955779204223467,
+     "male": -0.18620955244132845,
+     "age": 4.789358735677707,
+     "Pleural Effusion removed": -1.9595344937163846
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.4530834517168252,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 4.377295017242432,
+     "flip rate": 0.09,
+     "probe-predicted change": -3.921828083852377,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -3.7383105754852295,
+     "flip rate": 0.23,
+     "probe-predicted change": 4.455015241990257,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.8083994870821624
+   },
+   "tto+upsample-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8187180534167787,
+    "probe spearman (held out)": 0.9179569551571211,
+    "response": {
+     "Atelectasis": 0.5426870000193239,
+     "Cardiomegaly": 1.4131067636227348,
+     "Consolidation": 0.5255964461938628,
+     "Edema": 1.4005259797921445,
+     "Enlarged Cardiomediastinum": 0.20003279065827836,
+     "Fracture": -0.14734777539530644,
+     "Lung Lesion": -0.5849014590405435,
+     "Lung Opacity": 0.6165007148811764,
+     "Pleural Effusion": 1.7772885867627455,
+     "Pleural Other": 0.27132592763755736,
+     "Pneumonia": 0.15470300347812024,
+     "Pneumothorax": 0.2503237281989889,
+     "Support Devices": 0.4660936768090125,
+     "AP view": 1.0665913995870862,
+     "recumbent": 1.402918525062311,
+     "portable": 1.5249076349497974,
+     "male": -0.22203401276875856,
+     "age": 5.015149553453195,
+     "Pleural Effusion removed": -1.777288586762745
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.25771713257275,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 4.619391441345215,
+     "flip rate": 0.17,
+     "probe-predicted change": -3.7523697368844062,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -3.97636342048645,
+     "flip rate": 0.29,
+     "probe-predicted change": 3.7642588039930907,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.8252295652680927
+   },
+   "tto-s0": {
+    "penalty": 0.01,
+    "probe R2 (held out)": 0.8617802456391547,
+    "probe spearman (held out)": 0.936929597261777,
+    "response": {
+     "Atelectasis": 0.5049120338673967,
+     "Cardiomegaly": 1.1772818340765712,
+     "Consolidation": 0.37938000413977246,
+     "Edema": 1.0574239546218922,
+     "Enlarged Cardiomediastinum": 0.15536510951837051,
+     "Fracture": -0.13453302123352717,
+     "Lung Lesion": -0.43989680292788225,
+     "Lung Opacity": 0.4643721214572067,
+     "Pleural Effusion": 2.1873944330485413,
+     "Pleural Other": 0.2024615092371715,
+     "Pneumonia": 0.05618914790867489,
+     "Pneumothorax": 0.3788029847633426,
+     "Support Devices": 0.3164729590039803,
+     "AP view": 0.8338959352817561,
+     "recumbent": 1.1546597677902473,
+     "portable": 1.250812449774971,
+     "male": -0.007729485841139944,
+     "age": 4.100787067355883,
+     "Pleural Effusion removed": -2.1873944330485413
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8580040647312595,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 2.0546560287475586,
+     "flip rate": 0.09,
+     "probe-predicted change": -3.9984869002517054,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -1.1173382997512817,
+     "flip rate": 0.2,
+     "probe-predicted change": 4.15180901624193,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.6218507219901187
+   },
+   "tto-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8673706451189137,
+    "probe spearman (held out)": 0.9411842845859896,
+    "response": {
+     "Atelectasis": 0.5166398086779549,
+     "Cardiomegaly": 1.0825214598195239,
+     "Consolidation": 0.3911965754411467,
+     "Edema": 1.0179375304941538,
+     "Enlarged Cardiomediastinum": 0.13531493131831673,
+     "Fracture": -0.15988471175793034,
+     "Lung Lesion": -0.4360221581229602,
+     "Lung Opacity": 0.45777590824222925,
+     "Pleural Effusion": 2.0807767793965626,
+     "Pleural Other": 0.18697094774273387,
+     "Pneumonia": 0.07171312957409512,
+     "Pneumothorax": 0.31002806870322536,
+     "Support Devices": 0.33485448587904654,
+     "AP view": 0.8035584367964852,
+     "recumbent": 1.0637607646261578,
+     "portable": 1.3580255604893905,
+     "male": -0.048184310515129156,
+     "age": 3.6977105624703692,
+     "Pleural Effusion removed": -2.0807767793965626
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9221575337115868,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 2.5234057903289795,
+     "flip rate": 0.14,
+     "probe-predicted change": -4.000137366523897,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -0.9738085865974426,
+     "flip rate": 0.19,
+     "probe-predicted change": 4.5672526317170075,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.6752424551017144
+   },
+   "tto-s2": {
+    "penalty": 0.01,
+    "probe R2 (held out)": 0.8609893435685327,
+    "probe spearman (held out)": 0.9363686220563853,
+    "response": {
+     "Atelectasis": 0.5344539444766985,
+     "Cardiomegaly": 1.1871695854913087,
+     "Consolidation": 0.3991683636753952,
+     "Edema": 1.079778629718419,
+     "Enlarged Cardiomediastinum": 0.15578961401114588,
+     "Fracture": -0.12291598904052085,
+     "Lung Lesion": -0.45050453911295246,
+     "Lung Opacity": 0.4855572376871471,
+     "Pleural Effusion": 2.1411696311884296,
+     "Pleural Other": 0.18761290336308722,
+     "Pneumonia": 0.06960170893286809,
+     "Pneumothorax": 0.39473486493973264,
+     "Support Devices": 0.35684740572230556,
+     "AP view": 0.8634455184190875,
+     "recumbent": 1.029982838585695,
+     "portable": 1.231313540796419,
+     "male": 0.00942358985468475,
+     "age": 4.006866379636287,
+     "Pleural Effusion removed": -2.141169631188429
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8035920540386055,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 2.025583505630493,
+     "flip rate": 0.13,
+     "probe-predicted change": -3.8793340792882263,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -1.2031909227371216,
+     "flip rate": 0.17,
+     "probe-predicted change": 4.06598372933794,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.6038730228943647
+   },
+   "upsample-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7939643717642799,
+    "probe spearman (held out)": 0.9066737127228843,
+    "response": {
+     "Atelectasis": 0.5250954660616048,
+     "Cardiomegaly": 1.4166511943913218,
+     "Consolidation": 0.39521830923600354,
+     "Edema": 1.3735537107754907,
+     "Enlarged Cardiomediastinum": 0.15394991229668983,
+     "Fracture": -0.19652333738275837,
+     "Lung Lesion": -0.5866427904646523,
+     "Lung Opacity": 0.5105790565902459,
+     "Pleural Effusion": 1.9508158530449964,
+     "Pleural Other": 0.14135728968422062,
+     "Pneumonia": 0.07057398477680366,
+     "Pneumothorax": 0.17564604861049837,
+     "Support Devices": 0.4829403822343585,
+     "AP view": 0.8249363884815066,
+     "recumbent": 1.346440116332553,
+     "portable": 1.500257609723304,
+     "male": -0.2703182094891664,
+     "age": 4.829780914843484,
+     "Pleural Effusion removed": -1.9508158530449962
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3770615242259288,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.3568506240844727,
+     "flip rate": 0.61,
+     "probe-predicted change": -4.305943222300496,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.4947524070739746,
+     "flip rate": 0.28,
+     "probe-predicted change": 4.440460680880956,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8418735145129085
+   },
+   "upsample-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7924070521965456,
+    "probe spearman (held out)": 0.9033677052833876,
+    "response": {
+     "Atelectasis": 0.4955742565831269,
+     "Cardiomegaly": 1.482475763983326,
+     "Consolidation": 0.4472476366388033,
+     "Edema": 1.416539691398381,
+     "Enlarged Cardiomediastinum": 0.15476901087985828,
+     "Fracture": -0.20617214447961357,
+     "Lung Lesion": -0.6022144780990752,
+     "Lung Opacity": 0.5840648089584991,
+     "Pleural Effusion": 1.9676575529331068,
+     "Pleural Other": 0.3248015096005369,
+     "Pneumonia": 0.13319015437042558,
+     "Pneumothorax": 0.2230499971700579,
+     "Support Devices": 0.2854116893161674,
+     "AP view": 1.0220010204802883,
+     "recumbent": 1.271220091356743,
+     "portable": 1.3382941336565626,
+     "male": -0.17027068723019634,
+     "age": 4.789200597816536,
+     "Pleural Effusion removed": -1.9676575529331077
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3272780579198993,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.382425546646118,
+     "flip rate": 0.49,
+     "probe-predicted change": -4.286072158229765,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.604778528213501,
+     "flip rate": 0.31,
+     "probe-predicted change": 4.485366523429566,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8428930097950156
+   },
+   "upsample-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7865247743312678,
+    "probe spearman (held out)": 0.9054017998462476,
+    "response": {
+     "Atelectasis": 0.535931912000011,
+     "Cardiomegaly": 1.3923081481934538,
+     "Consolidation": 0.5429200586554873,
+     "Edema": 1.3567879532967244,
+     "Enlarged Cardiomediastinum": 0.1866811912724778,
+     "Fracture": -0.15034091971407987,
+     "Lung Lesion": -0.5502771079006072,
+     "Lung Opacity": 0.6012941472985871,
+     "Pleural Effusion": 2.027364026163667,
+     "Pleural Other": 0.26755771043331084,
+     "Pneumonia": 0.12537410671226715,
+     "Pneumothorax": 0.48111531779349015,
+     "Support Devices": 0.430729121992544,
+     "AP view": 1.0615837297509125,
+     "recumbent": 1.2667952727190155,
+     "portable": 1.3191889509734387,
+     "male": -0.28490061079906737,
+     "age": 4.813037757543768,
+     "Pleural Effusion removed": -2.0273640261636667
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.456117332067768,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.0320825576782227,
+     "flip rate": 0.48,
+     "probe-predicted change": -4.395960227410013,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.8335680961608887,
+     "flip rate": 0.36,
+     "probe-predicted change": 4.476835320520347,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8488566002670297
+   }
+  },
+  "summary": "arm            seeds   worst group acc    mean group acc             auroc auroc within effusion auroc within no effusion     attribute gap\nerm                3    0.220 \u00b1  0.006    0.615 \u00b1  0.007    0.658 \u00b1  0.004    0.656 \u00b1  0.008    0.722 \u00b1  0.003    0.363 \u00b1  0.013\ninit               3    0.232 \u00b1  0.005    0.616 \u00b1  0.011    0.658 \u00b1  0.005    0.658 \u00b1  0.007    0.718 \u00b1  0.005    0.358 \u00b1  0.002\nnull               3    0.233 \u00b1  0.019    0.621 \u00b1  0.004    0.659 \u00b1  0.003    0.659 \u00b1  0.008    0.723 \u00b1  0.003    0.357 \u00b1  0.007\ntto+upsample       3    0.290 \u00b1  0.012    0.625 \u00b1  0.010    0.674 \u00b1  0.009    0.664 \u00b1  0.009    0.712 \u00b1  0.011    0.267 \u00b1  0.015\ntto                3    0.253 \u00b1  0.006    0.616 \u00b1  0.002    0.660 \u00b1  0.003    0.658 \u00b1  0.006    0.723 \u00b1  0.006    0.354 \u00b1  0.001\nupsample           3    0.321 \u00b1  0.017    0.632 \u00b1  0.006    0.665 \u00b1  0.004    0.646 \u00b1  0.006    0.707 \u00b1  0.002    0.268 \u00b1  0.011\ntto - erm: worst group acc +0.023 [-0.007, +0.053] approx. p 0.134 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - erm: mean group acc -0.003 [-0.017, +0.011] approx. p 0.680 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - null: worst group acc +0.021 [-0.010, +0.051] approx. p 0.214 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - null: mean group acc -0.011 [-0.024, +0.003] approx. p 0.117 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - init: worst group acc +0.015 [-0.015, +0.044] approx. p 0.360 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - init: mean group acc -0.001 [-0.016, +0.014] approx. p 0.850 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - upsample: worst group acc -0.044 [-0.092, +0.003] approx. p 0.082 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - upsample: mean group acc -0.021 [-0.040, -0.001] approx. p 0.038 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto+upsample - upsample: worst group acc -0.021 [-0.051, +0.007] approx. p 0.194 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto+upsample - upsample: mean group acc -0.010 [-0.027, +0.007] approx. p 0.254 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\n"
+ },
+ "balanced": {
+  "arms": {
+   "erm": [
+    {
+     "acc cardiomegaly, effusion": 0.9435897469520569,
+     "acc cardiomegaly, no effusion": 0.571794867515564,
+     "acc no cardiomegaly, effusion": 0.2230769246816635,
+     "acc no cardiomegaly, no effusion": 0.728205144405365,
+     "mean group acc": 0.6166666708886623,
+     "worst group acc": 0.2230769246816635,
+     "auroc": 0.6534426364234056,
+     "auroc within effusion": 0.6476495726495727,
+     "auroc within no effusion": 0.7214727153188691,
+     "attribute gap (cardiomegaly)": 0.3165624141693115,
+     "attribute gap (no cardiomegaly)": 0.42371320724487305,
+     "attribute gap": 0.3701378107070923
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9384615421295166,
+     "acc cardiomegaly, no effusion": 0.6102564334869385,
+     "acc no cardiomegaly, effusion": 0.21282051503658295,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.6198718063533306,
+     "worst group acc": 0.21282051503658295,
+     "auroc": 0.6611998685075609,
+     "auroc within effusion": 0.6612984878369493,
+     "auroc within no effusion": 0.7190992767915845,
+     "attribute gap (cardiomegaly)": 0.29292672872543335,
+     "attribute gap (no cardiomegaly)": 0.40387770533561707,
+     "attribute gap": 0.3484022170305252
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9256410002708435,
+     "acc cardiomegaly, no effusion": 0.5538461804389954,
+     "acc no cardiomegaly, effusion": 0.2230769246816635,
+     "acc no cardiomegaly, no effusion": 0.7256410121917725,
+     "mean group acc": 0.6070512793958187,
+     "worst group acc": 0.2230769246816635,
+     "auroc": 0.6599975345167652,
+     "auroc within effusion": 0.6603090072320842,
+     "auroc within no effusion": 0.7249178172255095,
+     "attribute gap (cardiomegaly)": 0.3210667371749878,
+     "attribute gap (no cardiomegaly)": 0.4222118854522705,
+     "attribute gap": 0.37163931131362915
+    }
+   ],
+   "init": [
+    {
+     "acc cardiomegaly, effusion": 0.9435897469520569,
+     "acc cardiomegaly, no effusion": 0.6153846383094788,
+     "acc no cardiomegaly, effusion": 0.23333333432674408,
+     "acc no cardiomegaly, no effusion": 0.728205144405365,
+     "mean group acc": 0.6301282159984112,
+     "worst group acc": 0.23333333432674408,
+     "auroc": 0.6727514792899408,
+     "auroc within effusion": 0.6734779750164366,
+     "auroc within no effusion": 0.7312130177514793,
+     "attribute gap (cardiomegaly)": 0.28883618116378784,
+     "attribute gap (no cardiomegaly)": 0.39869019389152527,
+     "attribute gap": 0.34376318752765656
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9384615421295166,
+     "acc cardiomegaly, no effusion": 0.6153846383094788,
+     "acc no cardiomegaly, effusion": 0.23076923191547394,
+     "acc no cardiomegaly, no effusion": 0.692307710647583,
+     "mean group acc": 0.6192307807505131,
+     "worst group acc": 0.23076923191547394,
+     "auroc": 0.665714990138067,
+     "auroc within effusion": 0.6714332675871137,
+     "auroc within no effusion": 0.7190532544378698,
+     "attribute gap (cardiomegaly)": 0.28728288412094116,
+     "attribute gap (no cardiomegaly)": 0.38825440406799316,
+     "attribute gap": 0.33776864409446716
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9333333373069763,
+     "acc cardiomegaly, no effusion": 0.6128205060958862,
+     "acc no cardiomegaly, effusion": 0.26153847575187683,
+     "acc no cardiomegaly, no effusion": 0.6948717832565308,
+     "mean group acc": 0.6256410256028175,
+     "worst group acc": 0.26153847575187683,
+     "auroc": 0.678741781722551,
+     "auroc within effusion": 0.6886883629191322,
+     "auroc within no effusion": 0.7251709401709402,
+     "attribute gap (cardiomegaly)": 0.2865467071533203,
+     "attribute gap (no cardiomegaly)": 0.3668270409107208,
+     "attribute gap": 0.32668687403202057
+    }
+   ],
+   "null": [
+    {
+     "acc cardiomegaly, effusion": 0.9179487228393555,
+     "acc cardiomegaly, no effusion": 0.6358974575996399,
+     "acc no cardiomegaly, effusion": 0.24871794879436493,
+     "acc no cardiomegaly, no effusion": 0.699999988079071,
+     "mean group acc": 0.6256410293281078,
+     "worst group acc": 0.24871794879436493,
+     "auroc": 0.6763009533201841,
+     "auroc within effusion": 0.6801873767258383,
+     "auroc within no effusion": 0.730302432610125,
+     "attribute gap (cardiomegaly)": 0.2689167857170105,
+     "attribute gap (no cardiomegaly)": 0.37857961654663086,
+     "attribute gap": 0.3237482011318207
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9410256147384644,
+     "acc cardiomegaly, no effusion": 0.6461538672447205,
+     "acc no cardiomegaly, effusion": 0.2410256415605545,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.6365384645760059,
+     "worst group acc": 0.2410256415605545,
+     "auroc": 0.6759163379355687,
+     "auroc within effusion": 0.6783760683760683,
+     "auroc within no effusion": 0.7304240631163708,
+     "attribute gap (cardiomegaly)": 0.26714932918548584,
+     "attribute gap (no cardiomegaly)": 0.3769271969795227,
+     "attribute gap": 0.3220382630825043
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9307692050933838,
+     "acc cardiomegaly, no effusion": 0.607692301273346,
+     "acc no cardiomegaly, effusion": 0.264102578163147,
+     "acc no cardiomegaly, no effusion": 0.7410256266593933,
+     "mean group acc": 0.6358974277973175,
+     "worst group acc": 0.264102578163147,
+     "auroc": 0.6837861604207758,
+     "auroc within effusion": 0.6846712689020381,
+     "auroc within no effusion": 0.7378665351742275,
+     "attribute gap (cardiomegaly)": 0.2725648880004883,
+     "attribute gap (no cardiomegaly)": 0.3727153539657593,
+     "attribute gap": 0.3226401209831238
+    }
+   ],
+   "tto+upsample": [
+    {
+     "acc cardiomegaly, effusion": 0.8999999761581421,
+     "acc cardiomegaly, no effusion": 0.6358974575996399,
+     "acc no cardiomegaly, effusion": 0.3076923191547394,
+     "acc no cardiomegaly, no effusion": 0.7128205299377441,
+     "mean group acc": 0.6391025707125664,
+     "worst group acc": 0.3076923191547394,
+     "auroc": 0.6798002958579882,
+     "auroc within effusion": 0.6675969756738988,
+     "auroc within no effusion": 0.7247435897435898,
+     "attribute gap (cardiomegaly)": 0.22690188884735107,
+     "attribute gap (no cardiomegaly)": 0.33817267417907715,
+     "attribute gap": 0.2825372815132141
+    },
+    {
+     "acc cardiomegaly, effusion": 0.8948717713356018,
+     "acc cardiomegaly, no effusion": 0.6589743494987488,
+     "acc no cardiomegaly, effusion": 0.28717949986457825,
+     "acc no cardiomegaly, no effusion": 0.6717948913574219,
+     "mean group acc": 0.6282051280140877,
+     "worst group acc": 0.28717949986457825,
+     "auroc": 0.6823948060486522,
+     "auroc within effusion": 0.6757297830374753,
+     "auroc within no effusion": 0.7191880341880342,
+     "attribute gap (cardiomegaly)": 0.2207425832748413,
+     "attribute gap (no cardiomegaly)": 0.3309228718280792,
+     "attribute gap": 0.27583272755146027
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9128205180168152,
+     "acc cardiomegaly, no effusion": 0.6512820720672607,
+     "acc no cardiomegaly, effusion": 0.3025641143321991,
+     "acc no cardiomegaly, no effusion": 0.6461538672447205,
+     "mean group acc": 0.6282051429152489,
+     "worst group acc": 0.3025641143321991,
+     "auroc": 0.6740055884286653,
+     "auroc within effusion": 0.6603155818540434,
+     "auroc within no effusion": 0.7073175542406311,
+     "attribute gap (cardiomegaly)": 0.21908044815063477,
+     "attribute gap (no cardiomegaly)": 0.2859499752521515,
+     "attribute gap": 0.2525152117013931
+    }
+   ],
+   "tto": [
+    {
+     "acc cardiomegaly, effusion": 0.9435897469520569,
+     "acc cardiomegaly, no effusion": 0.6282051205635071,
+     "acc no cardiomegaly, effusion": 0.2230769246816635,
+     "acc no cardiomegaly, no effusion": 0.7179487347602844,
+     "mean group acc": 0.628205131739378,
+     "worst group acc": 0.2230769246816635,
+     "auroc": 0.6615787310979618,
+     "auroc within effusion": 0.6698816568047338,
+     "auroc within no effusion": 0.7199112426035503,
+     "attribute gap (cardiomegaly)": 0.2932869791984558,
+     "attribute gap (no cardiomegaly)": 0.4081152379512787,
+     "attribute gap": 0.35070110857486725
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9307692050933838,
+     "acc cardiomegaly, no effusion": 0.6179487109184265,
+     "acc no cardiomegaly, effusion": 0.2282051295042038,
+     "acc no cardiomegaly, no effusion": 0.728205144405365,
+     "mean group acc": 0.6262820474803448,
+     "worst group acc": 0.2282051295042038,
+     "auroc": 0.6601364234056541,
+     "auroc within effusion": 0.6548520710059171,
+     "auroc within no effusion": 0.7290335305719922,
+     "attribute gap (cardiomegaly)": 0.2839043140411377,
+     "attribute gap (no cardiomegaly)": 0.40810689330101013,
+     "attribute gap": 0.3460056036710739
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9153845906257629,
+     "acc cardiomegaly, no effusion": 0.620512843132019,
+     "acc no cardiomegaly, effusion": 0.2538461685180664,
+     "acc no cardiomegaly, no effusion": 0.7487179636955261,
+     "mean group acc": 0.6346153914928436,
+     "worst group acc": 0.2538461685180664,
+     "auroc": 0.6654355687047995,
+     "auroc within effusion": 0.6580834976988823,
+     "auroc within no effusion": 0.7340039447731755,
+     "attribute gap (cardiomegaly)": 0.2756233215332031,
+     "attribute gap (no cardiomegaly)": 0.39761707186698914,
+     "attribute gap": 0.33662019670009613
+    }
+   ],
+   "upsample": [
+    {
+     "acc cardiomegaly, effusion": 0.9128205180168152,
+     "acc cardiomegaly, no effusion": 0.6615384817123413,
+     "acc no cardiomegaly, effusion": 0.30512821674346924,
+     "acc no cardiomegaly, no effusion": 0.6307692527770996,
+     "mean group acc": 0.6275641173124313,
+     "worst group acc": 0.30512821674346924,
+     "auroc": 0.6641411900065746,
+     "auroc within effusion": 0.6442800788954635,
+     "auroc within no effusion": 0.7062984878369494,
+     "attribute gap (cardiomegaly)": 0.2127368450164795,
+     "attribute gap (no cardiomegaly)": 0.2987894117832184,
+     "attribute gap": 0.25576312839984894
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9076923131942749,
+     "acc cardiomegaly, no effusion": 0.6307692527770996,
+     "acc no cardiomegaly, effusion": 0.3205128312110901,
+     "acc no cardiomegaly, no effusion": 0.6589743494987488,
+     "mean group acc": 0.6294871866703033,
+     "worst group acc": 0.3205128312110901,
+     "auroc": 0.6694181459566075,
+     "auroc within effusion": 0.6530539119000658,
+     "auroc within no effusion": 0.7082741617357002,
+     "attribute gap (cardiomegaly)": 0.23975664377212524,
+     "attribute gap (no cardiomegaly)": 0.30357351899147034,
+     "attribute gap": 0.2716650813817978
+    },
+    {
+     "acc cardiomegaly, effusion": 0.9205127954483032,
+     "acc cardiomegaly, no effusion": 0.6307692527770996,
+     "acc no cardiomegaly, effusion": 0.3384615480899811,
+     "acc no cardiomegaly, no effusion": 0.6666666865348816,
+     "mean group acc": 0.6391025707125664,
+     "worst group acc": 0.3384615480899811,
+     "auroc": 0.6607462195923735,
+     "auroc within effusion": 0.6414299802761341,
+     "auroc within no effusion": 0.705138067061144,
+     "attribute gap (cardiomegaly)": 0.24491500854492188,
+     "attribute gap (no cardiomegaly)": 0.308878093957901,
+     "attribute gap": 0.27689655125141144
+    }
+   ]
+  },
+  "audit": {
+   "erm-s0": {
+    "penalty": 0.01,
+    "probe R2 (held out)": 0.8899025718910506,
+    "probe spearman (held out)": 0.9440028694237986,
+    "response": {
+     "Atelectasis": 0.5074093404337316,
+     "Cardiomegaly": 1.1202393431118836,
+     "Consolidation": 0.3581188890017845,
+     "Edema": 1.0725594231784117,
+     "Enlarged Cardiomediastinum": 0.10959933872232519,
+     "Fracture": -0.15970573146364198,
+     "Lung Lesion": -0.4505973246840203,
+     "Lung Opacity": 0.4789019680320956,
+     "Pleural Effusion": 2.2443012123462136,
+     "Pleural Other": 0.24529315510974742,
+     "Pneumonia": 0.05408357615430594,
+     "Pneumothorax": 0.3775572940850714,
+     "Support Devices": 0.3110686850467645,
+     "AP view": 0.8896153691817396,
+     "recumbent": 0.9838075188925075,
+     "portable": 1.267428889403536,
+     "male": -0.06659183025751125,
+     "age": 3.8321444997276317,
+     "Pleural Effusion removed": -2.244301212346213
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 2.0034122405590824,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.619880437850952,
+     "flip rate": 0.72,
+     "probe-predicted change": -4.495404256691515,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.9908225536346436,
+     "flip rate": 0.47,
+     "probe-predicted change": 4.611882520525587,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9357799728874614
+   },
+   "erm-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8816103236723487,
+    "probe spearman (held out)": 0.9438466100942121,
+    "response": {
+     "Atelectasis": 0.5271368958538094,
+     "Cardiomegaly": 1.1214937228624138,
+     "Consolidation": 0.37175335110615937,
+     "Edema": 1.0453309750991124,
+     "Enlarged Cardiomediastinum": 0.10234885403362191,
+     "Fracture": -0.16645401801871237,
+     "Lung Lesion": -0.45660701215370375,
+     "Lung Opacity": 0.4612856748217266,
+     "Pleural Effusion": 2.217987298043737,
+     "Pleural Other": 0.205858271156053,
+     "Pneumonia": 0.0611189243746569,
+     "Pneumothorax": 0.34530057522270335,
+     "Support Devices": 0.3024735542197792,
+     "AP view": 0.7918486129680269,
+     "recumbent": 1.0612999544280897,
+     "portable": 1.320840415776337,
+     "male": -0.0872494981507256,
+     "age": 3.898864225377771,
+     "Pleural Effusion removed": -2.2179872980437363
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.97770816976373,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.654738426208496,
+     "flip rate": 0.7,
+     "probe-predicted change": -4.473380523598525,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.9928557872772217,
+     "flip rate": 0.53,
+     "probe-predicted change": 4.9766124130617815,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9272816335013556
+   },
+   "erm-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8882439313820654,
+    "probe spearman (held out)": 0.9460773249978015,
+    "response": {
+     "Atelectasis": 0.46320635685687467,
+     "Cardiomegaly": 1.1309467296869689,
+     "Consolidation": 0.4126354170561228,
+     "Edema": 1.1175302332256962,
+     "Enlarged Cardiomediastinum": 0.08756959597593654,
+     "Fracture": -0.1706816513949506,
+     "Lung Lesion": -0.4650143608163206,
+     "Lung Opacity": 0.49133722418796544,
+     "Pleural Effusion": 2.2422077371960247,
+     "Pleural Other": 0.2034715600180404,
+     "Pneumonia": 0.0662565699672506,
+     "Pneumothorax": 0.38602383786485245,
+     "Support Devices": 0.3463267393625321,
+     "AP view": 0.891209313554234,
+     "recumbent": 0.9696227030534206,
+     "portable": 1.3203408768965175,
+     "male": -0.15969442804860534,
+     "age": 3.997639153633884,
+     "Pleural Effusion removed": -2.242207737196026
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.9825935902539278,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.7642898559570312,
+     "flip rate": 0.72,
+     "probe-predicted change": -4.562571218582076,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.089221239089966,
+     "flip rate": 0.51,
+     "probe-predicted change": 5.055273379940307,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.938181227587896
+   },
+   "init-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8772184931762936,
+    "probe spearman (held out)": 0.9411264213965116,
+    "response": {
+     "Atelectasis": 0.47258096630895974,
+     "Cardiomegaly": 1.2271727892449837,
+     "Consolidation": 0.423902396782959,
+     "Edema": 1.1541129088242283,
+     "Enlarged Cardiomediastinum": 0.10674956139411718,
+     "Fracture": -0.15551614687255258,
+     "Lung Lesion": -0.44427181527576803,
+     "Lung Opacity": 0.5193696846399698,
+     "Pleural Effusion": 2.2145157766213095,
+     "Pleural Other": 0.24294108174667808,
+     "Pneumonia": 0.09487419302080766,
+     "Pneumothorax": 0.42043783442289573,
+     "Support Devices": 0.296348179291317,
+     "AP view": 0.9225088355140784,
+     "recumbent": 1.041772252173136,
+     "portable": 1.2828383797234837,
+     "male": -0.09721928663970601,
+     "age": 4.150153194593242,
+     "Pleural Effusion removed": -2.214515776621308
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.804567210118622,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.5704309940338135,
+     "flip rate": 0.63,
+     "probe-predicted change": -4.523482809922245,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.2248847484588623,
+     "flip rate": 0.55,
+     "probe-predicted change": 4.999034445859107,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9271528198604245
+   },
+   "init-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8770914647477834,
+    "probe spearman (held out)": 0.9425004305452759,
+    "response": {
+     "Atelectasis": 0.5176722818051702,
+     "Cardiomegaly": 1.206655115266777,
+     "Consolidation": 0.393193349335617,
+     "Edema": 1.1115545064004628,
+     "Enlarged Cardiomediastinum": 0.12880095244940812,
+     "Fracture": -0.1561492182320389,
+     "Lung Lesion": -0.46780419705862286,
+     "Lung Opacity": 0.48091932613063987,
+     "Pleural Effusion": 2.2050405003425646,
+     "Pleural Other": 0.21443053659758368,
+     "Pneumonia": 0.06945246073706816,
+     "Pneumothorax": 0.39612434441584193,
+     "Support Devices": 0.3264077800467523,
+     "AP view": 0.8371393373476793,
+     "recumbent": 1.1886010834176854,
+     "portable": 1.3114891337901826,
+     "male": -0.11366914181692894,
+     "age": 3.9906318400754666,
+     "Pleural Effusion removed": -2.205040500342564
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8273991237795035,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.614990234375,
+     "flip rate": 0.67,
+     "probe-predicted change": -4.480582129620289,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.052424430847168,
+     "flip rate": 0.51,
+     "probe-predicted change": 4.978677757959473,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9332688022591873
+   },
+   "init-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8765723238338657,
+    "probe spearman (held out)": 0.9430283935130247,
+    "response": {
+     "Atelectasis": 0.4981009811776569,
+     "Cardiomegaly": 1.1592848083813543,
+     "Consolidation": 0.4007367291163071,
+     "Edema": 1.101765662666443,
+     "Enlarged Cardiomediastinum": 0.1054272782516456,
+     "Fracture": -0.17534965800692623,
+     "Lung Lesion": -0.45439119628233443,
+     "Lung Opacity": 0.486742246040826,
+     "Pleural Effusion": 2.1154339379160128,
+     "Pleural Other": 0.20082084277764858,
+     "Pneumonia": 0.07940207513517779,
+     "Pneumothorax": 0.31785248795527793,
+     "Support Devices": 0.35883665637667117,
+     "AP view": 0.9208803374441014,
+     "recumbent": 1.149757343569303,
+     "portable": 1.2972526208484376,
+     "male": -0.13799486681368026,
+     "age": 3.9774351572296798,
+     "Pleural Effusion removed": -2.1154339379160128
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8247750014680837,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.6687121391296387,
+     "flip rate": 0.69,
+     "probe-predicted change": -4.3655250580972496,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 3.053879499435425,
+     "flip rate": 0.52,
+     "probe-predicted change": 4.743622294932088,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9368020604151905
+   },
+   "null-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8637331908258022,
+    "probe spearman (held out)": 0.934609939921575,
+    "response": {
+     "Atelectasis": 0.4564285903353462,
+     "Cardiomegaly": 1.1759450576706056,
+     "Consolidation": 0.37563316927374824,
+     "Edema": 1.0554833266576815,
+     "Enlarged Cardiomediastinum": 0.09983561034420618,
+     "Fracture": -0.13194440991913367,
+     "Lung Lesion": -0.42971603518383694,
+     "Lung Opacity": 0.4675412677891527,
+     "Pleural Effusion": 2.0657229661064958,
+     "Pleural Other": 0.23583822489535328,
+     "Pneumonia": 0.07495710963368156,
+     "Pneumothorax": 0.4013403299416263,
+     "Support Devices": 0.3142089917261882,
+     "AP view": 0.8061417395381089,
+     "recumbent": 1.0358628615921284,
+     "portable": 1.301189483478015,
+     "male": -0.12250177676930046,
+     "age": 4.1444646260358455,
+     "Pleural Effusion removed": -2.065722966106496
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.756649218117745,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.320239305496216,
+     "flip rate": 0.6,
+     "probe-predicted change": -4.256386459021222,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.5514636039733887,
+     "flip rate": 0.4,
+     "probe-predicted change": 4.664944411256658,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9104733595231282
+   },
+   "null-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.861916758030646,
+    "probe spearman (held out)": 0.9351581635395214,
+    "response": {
+     "Atelectasis": 0.4736492416493653,
+     "Cardiomegaly": 1.2023369538838988,
+     "Consolidation": 0.3607962738996768,
+     "Edema": 1.0704901051093083,
+     "Enlarged Cardiomediastinum": 0.11464081665142765,
+     "Fracture": -0.15134609641770846,
+     "Lung Lesion": -0.4588353433646888,
+     "Lung Opacity": 0.44635666045450717,
+     "Pleural Effusion": 2.0530425825396437,
+     "Pleural Other": 0.2157093957193878,
+     "Pneumonia": 0.07778794707596634,
+     "Pneumothorax": 0.3822101818392449,
+     "Support Devices": 0.31226424046082524,
+     "AP view": 0.8030527702992891,
+     "recumbent": 1.0572625167484861,
+     "portable": 1.2273346407881598,
+     "male": -0.12380897010380504,
+     "age": 3.939673751764534,
+     "Pleural Effusion removed": -2.0530425825396432
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.7075434435477652,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.3021650314331055,
+     "flip rate": 0.64,
+     "probe-predicted change": -4.205294637109198,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.6286938190460205,
+     "flip rate": 0.47,
+     "probe-predicted change": 4.5824093089430065,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9078453752762868
+   },
+   "null-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8617725141527264,
+    "probe spearman (held out)": 0.9380962069061879,
+    "response": {
+     "Atelectasis": 0.46544542542389145,
+     "Cardiomegaly": 1.1797167726668316,
+     "Consolidation": 0.37944476367663965,
+     "Edema": 1.0955490303977657,
+     "Enlarged Cardiomediastinum": 0.11622537471410165,
+     "Fracture": -0.17720286066118374,
+     "Lung Lesion": -0.46247097452896585,
+     "Lung Opacity": 0.46246380677287546,
+     "Pleural Effusion": 2.011042255333967,
+     "Pleural Other": 0.19076988007394177,
+     "Pneumonia": 0.06821277319808489,
+     "Pneumothorax": 0.29170798518063545,
+     "Support Devices": 0.3365553763845367,
+     "AP view": 0.8995192433072176,
+     "recumbent": 1.0751678739037684,
+     "portable": 1.2941329183491064,
+     "male": -0.1220337115189519,
+     "age": 3.9767383712466677,
+     "Pleural Effusion removed": -2.0110422553339684
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.7046822609700358,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.3756775856018066,
+     "flip rate": 0.6,
+     "probe-predicted change": -4.1940396116270104,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.7110161781311035,
+     "flip rate": 0.48,
+     "probe-predicted change": 4.5138388139752434,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.9107333473238957
+   },
+   "tto+upsample-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7999406838944029,
+    "probe spearman (held out)": 0.9064334463157165,
+    "response": {
+     "Atelectasis": 0.45970306840187997,
+     "Cardiomegaly": 1.422790861410507,
+     "Consolidation": 0.45607397008636846,
+     "Edema": 1.4536952601780135,
+     "Enlarged Cardiomediastinum": 0.17570913387085219,
+     "Fracture": -0.1306061255370829,
+     "Lung Lesion": -0.5862085019123455,
+     "Lung Opacity": 0.566223927901909,
+     "Pleural Effusion": 1.779637990538324,
+     "Pleural Other": 0.19783549180982923,
+     "Pneumonia": 0.117795652185169,
+     "Pneumothorax": 0.19161228889551052,
+     "Support Devices": 0.40079921043394307,
+     "AP view": 0.8034274526994416,
+     "recumbent": 1.0775863154704066,
+     "portable": 1.6201211036741225,
+     "male": -0.10304513709744711,
+     "age": 5.011280988210267,
+     "Pleural Effusion removed": -1.7796379905383235
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.2508078585590932,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 0.40061524510383606,
+     "flip rate": 0.08,
+     "probe-predicted change": -3.951295506089393,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -0.42686280608177185,
+     "flip rate": 0.17,
+     "probe-predicted change": 3.8545973889774405,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.2041590020728586
+   },
+   "tto+upsample-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7932285875944804,
+    "probe spearman (held out)": 0.9055866039392155,
+    "response": {
+     "Atelectasis": 0.4905121405537091,
+     "Cardiomegaly": 1.470853549389852,
+     "Consolidation": 0.5063251932055917,
+     "Edema": 1.4428205102500016,
+     "Enlarged Cardiomediastinum": 0.14043160710793087,
+     "Fracture": -0.1436449474456429,
+     "Lung Lesion": -0.533501014504036,
+     "Lung Opacity": 0.6054782279376199,
+     "Pleural Effusion": 1.9948326839979604,
+     "Pleural Other": 0.3370165486187631,
+     "Pneumonia": 0.16101516600894514,
+     "Pneumothorax": 0.40276966750927057,
+     "Support Devices": 0.3595031149344548,
+     "AP view": 1.0816964116054402,
+     "recumbent": 1.2659053375260425,
+     "portable": 1.3760788339251968,
+     "male": -0.18079250955519147,
+     "age": 5.290889174063507,
+     "Pleural Effusion removed": -1.9948326839979607
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3562415407199913,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 0.751535952091217,
+     "flip rate": 0.14,
+     "probe-predicted change": -4.214344168831503,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -0.5458764433860779,
+     "flip rate": 0.17,
+     "probe-predicted change": 4.4483380538374915,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.29412231215247864
+   },
+   "tto+upsample-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7888236053317381,
+    "probe spearman (held out)": 0.9044168868963909,
+    "response": {
+     "Atelectasis": 0.5493799820048555,
+     "Cardiomegaly": 1.3745613259680756,
+     "Consolidation": 0.5130593092793424,
+     "Edema": 1.2624627342680232,
+     "Enlarged Cardiomediastinum": 0.20773817555391666,
+     "Fracture": -0.12408935201643527,
+     "Lung Lesion": -0.5629053241332975,
+     "Lung Opacity": 0.5623516287247934,
+     "Pleural Effusion": 1.7585986093403152,
+     "Pleural Other": 0.2699398840309787,
+     "Pneumonia": 0.13192956658330388,
+     "Pneumothorax": 0.319426054729245,
+     "Support Devices": 0.44002102132551524,
+     "AP view": 0.9409298103732544,
+     "recumbent": 1.276361312107059,
+     "portable": 1.330795972859782,
+     "male": -0.31899669734673924,
+     "age": 4.868336443226054,
+     "Pleural Effusion removed": -1.7585986093403145
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.2793889774992537,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": 0.43245741724967957,
+     "flip rate": 0.08,
+     "probe-predicted change": -3.8520243116120656,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": -0.5410058498382568,
+     "flip rate": 0.16,
+     "probe-predicted change": 3.7712863635231137,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": -0.19755376361371044
+   },
+   "tto-s0": {
+    "penalty": 0.01,
+    "probe R2 (held out)": 0.8801750540492512,
+    "probe spearman (held out)": 0.9417947467239106,
+    "response": {
+     "Atelectasis": 0.4914856499909841,
+     "Cardiomegaly": 1.2044624075546273,
+     "Consolidation": 0.40483097875527196,
+     "Edema": 1.1043686179413323,
+     "Enlarged Cardiomediastinum": 0.13127577902584597,
+     "Fracture": -0.11778973962198937,
+     "Lung Lesion": -0.4265827389654884,
+     "Lung Opacity": 0.5077375946683743,
+     "Pleural Effusion": 2.1817460937682007,
+     "Pleural Other": 0.26125322222775754,
+     "Pneumonia": 0.08784500653485135,
+     "Pneumothorax": 0.4248955113842615,
+     "Support Devices": 0.33814076718924096,
+     "AP view": 0.7692729546313292,
+     "recumbent": 1.1355784497223225,
+     "portable": 1.334253854934933,
+     "male": -0.12622480675899997,
+     "age": 4.158699831736366,
+     "Pleural Effusion removed": -2.1817460937682016
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8113857934327025,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -1.4606640338897705,
+     "flip rate": 0.23,
+     "probe-predicted change": -4.098411521200239,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 1.6574773788452148,
+     "flip rate": 0.34,
+     "probe-predicted change": 4.201176485982036,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8455901310903151
+   },
+   "tto-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8810708030934986,
+    "probe spearman (held out)": 0.9463375151686951,
+    "response": {
+     "Atelectasis": 0.5147006873127314,
+     "Cardiomegaly": 1.1658648687787305,
+     "Consolidation": 0.42135355969224975,
+     "Edema": 1.0839994914346538,
+     "Enlarged Cardiomediastinum": 0.13104603585583333,
+     "Fracture": -0.13956609576015513,
+     "Lung Lesion": -0.42844155019115365,
+     "Lung Opacity": 0.4922549167827672,
+     "Pleural Effusion": 2.167032281031303,
+     "Pleural Other": 0.2271384981808161,
+     "Pneumonia": 0.09738301214375691,
+     "Pneumothorax": 0.3816744212221919,
+     "Support Devices": 0.3147512680614037,
+     "AP view": 0.8023438365683602,
+     "recumbent": 1.170048324861101,
+     "portable": 1.265959443285797,
+     "male": -0.10516337476379153,
+     "age": 4.083810289618645,
+     "Pleural Effusion removed": -2.167032281031302
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8587336655073214,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -1.4356472492218018,
+     "flip rate": 0.21,
+     "probe-predicted change": -4.273132368274699,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 1.654008150100708,
+     "flip rate": 0.28,
+     "probe-predicted change": 4.832550825064665,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8483915240715587
+   },
+   "tto-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.8866957296048709,
+    "probe spearman (held out)": 0.9487664171780754,
+    "response": {
+     "Atelectasis": 0.5210101876610013,
+     "Cardiomegaly": 1.1375035391558468,
+     "Consolidation": 0.41606504910662284,
+     "Edema": 1.0761923834543015,
+     "Enlarged Cardiomediastinum": 0.12660443102809102,
+     "Fracture": -0.15509232479260973,
+     "Lung Lesion": -0.43829327221236664,
+     "Lung Opacity": 0.4902300158266391,
+     "Pleural Effusion": 2.073294528112896,
+     "Pleural Other": 0.19519920640795765,
+     "Pneumonia": 0.08519281887451585,
+     "Pneumothorax": 0.3127718570084854,
+     "Support Devices": 0.3440225174086631,
+     "AP view": 0.9008835083831415,
+     "recumbent": 1.08587758243176,
+     "portable": 1.3149363928888609,
+     "male": -0.11836305407559888,
+     "age": 3.9581402107189905,
+     "Pleural Effusion removed": -2.0732945281128954
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.8226708372718636,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -1.407956600189209,
+     "flip rate": 0.22,
+     "probe-predicted change": -4.178093676283157,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 1.4902594089508057,
+     "flip rate": 0.29,
+     "probe-predicted change": 4.605272646166726,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8241821953637377
+   },
+   "upsample-s0": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7939643717642799,
+    "probe spearman (held out)": 0.9066737127228843,
+    "response": {
+     "Atelectasis": 0.5250954660616048,
+     "Cardiomegaly": 1.4166511943913218,
+     "Consolidation": 0.39521830923600354,
+     "Edema": 1.3735537107754907,
+     "Enlarged Cardiomediastinum": 0.15394991229668983,
+     "Fracture": -0.19652333738275837,
+     "Lung Lesion": -0.5866427904646523,
+     "Lung Opacity": 0.5105790565902459,
+     "Pleural Effusion": 1.9508158530449964,
+     "Pleural Other": 0.14135728968422062,
+     "Pneumonia": 0.07057398477680366,
+     "Pneumothorax": 0.17564604861049837,
+     "Support Devices": 0.4829403822343585,
+     "AP view": 0.8249363884815066,
+     "recumbent": 1.346440116332553,
+     "portable": 1.500257609723304,
+     "male": -0.2703182094891664,
+     "age": 4.829780914843484,
+     "Pleural Effusion removed": -1.9508158530449962
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3770615242259288,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.3568506240844727,
+     "flip rate": 0.61,
+     "probe-predicted change": -4.305943222300496,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.4947524070739746,
+     "flip rate": 0.28,
+     "probe-predicted change": 4.440460680880956,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8418735145129085
+   },
+   "upsample-s1": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7924070521965456,
+    "probe spearman (held out)": 0.9033677052833876,
+    "response": {
+     "Atelectasis": 0.4955742565831269,
+     "Cardiomegaly": 1.482475763983326,
+     "Consolidation": 0.4472476366388033,
+     "Edema": 1.416539691398381,
+     "Enlarged Cardiomediastinum": 0.15476901087985828,
+     "Fracture": -0.20617214447961357,
+     "Lung Lesion": -0.6022144780990752,
+     "Lung Opacity": 0.5840648089584991,
+     "Pleural Effusion": 1.9676575529331068,
+     "Pleural Other": 0.3248015096005369,
+     "Pneumonia": 0.13319015437042558,
+     "Pneumothorax": 0.2230499971700579,
+     "Support Devices": 0.2854116893161674,
+     "AP view": 1.0220010204802883,
+     "recumbent": 1.271220091356743,
+     "portable": 1.3382941336565626,
+     "male": -0.17027068723019634,
+     "age": 4.789200597816536,
+     "Pleural Effusion removed": -1.9676575529331077
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.3272780579198993,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.382425546646118,
+     "flip rate": 0.49,
+     "probe-predicted change": -4.286072158229765,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.604778528213501,
+     "flip rate": 0.31,
+     "probe-predicted change": 4.485366523429566,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8428930097950156
+   },
+   "upsample-s2": {
+    "penalty": 0.1,
+    "probe R2 (held out)": 0.7865247743312678,
+    "probe spearman (held out)": 0.9054017998462476,
+    "response": {
+     "Atelectasis": 0.535931912000011,
+     "Cardiomegaly": 1.3923081481934538,
+     "Consolidation": 0.5429200586554873,
+     "Edema": 1.3567879532967244,
+     "Enlarged Cardiomediastinum": 0.1866811912724778,
+     "Fracture": -0.15034091971407987,
+     "Lung Lesion": -0.5502771079006072,
+     "Lung Opacity": 0.6012941472985871,
+     "Pleural Effusion": 2.027364026163667,
+     "Pleural Other": 0.26755771043331084,
+     "Pneumonia": 0.12537410671226715,
+     "Pneumothorax": 0.48111531779349015,
+     "Support Devices": 0.430729121992544,
+     "AP view": 1.0615837297509125,
+     "recumbent": 1.2667952727190155,
+     "portable": 1.3191889509734387,
+     "male": -0.28490061079906737,
+     "age": 4.813037757543768,
+     "Pleural Effusion removed": -2.0273640261636667
+    },
+    "reliance (|Pleural Effusion removed| / |Cardiomegaly|)": 1.456117332067768,
+    "verify effusion -> no effusion (cardiomegaly images)": {
+     "mean logit change": -3.0320825576782227,
+     "flip rate": 0.48,
+     "probe-predicted change": -4.395960227410013,
+     "n": 100
+    },
+    "verify no effusion -> effusion (no cardiomegaly images)": {
+     "mean logit change": 2.8335680961608887,
+     "flip rate": 0.36,
+     "probe-predicted change": 4.476835320520347,
+     "n": 100
+    },
+    "verify probe agreement (pearson)": 0.8488566002670297
+   }
+  },
+  "summary": "arm            seeds   worst group acc    mean group acc             auroc auroc within effusion auroc within no effusion     attribute gap\nerm                3    0.220 \u00b1  0.006    0.615 \u00b1  0.007    0.658 \u00b1  0.004    0.656 \u00b1  0.008    0.722 \u00b1  0.003    0.363 \u00b1  0.013\ninit               3    0.242 \u00b1  0.017    0.625 \u00b1  0.005    0.672 \u00b1  0.007    0.678 \u00b1  0.009    0.725 \u00b1  0.006    0.336 \u00b1  0.009\nnull               3    0.251 \u00b1  0.012    0.633 \u00b1  0.006    0.679 \u00b1  0.004    0.681 \u00b1  0.003    0.733 \u00b1  0.004    0.323 \u00b1  0.001\ntto+upsample       3    0.299 \u00b1  0.011    0.632 \u00b1  0.006    0.679 \u00b1  0.004    0.668 \u00b1  0.008    0.717 \u00b1  0.009    0.270 \u00b1  0.016\ntto                3    0.235 \u00b1  0.016    0.630 \u00b1  0.004    0.662 \u00b1  0.003    0.661 \u00b1  0.008    0.728 \u00b1  0.007    0.344 \u00b1  0.007\nupsample           3    0.321 \u00b1  0.017    0.632 \u00b1  0.006    0.665 \u00b1  0.004    0.646 \u00b1  0.006    0.707 \u00b1  0.002    0.268 \u00b1  0.011\ntto - erm: worst group acc +0.010 [-0.008, +0.030] approx. p 0.337 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - erm: mean group acc +0.010 [-0.001, +0.021] approx. p 0.089 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - null: worst group acc -0.021 [-0.049, +0.004] approx. p 0.136 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - null: mean group acc -0.012 [-0.024, -0.000] approx. p 0.043 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - init: worst group acc +0.000 [-0.021, +0.019] approx. p 1.000 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - init: mean group acc +0.004 [-0.008, +0.015] approx. p 0.468 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - upsample: worst group acc -0.056 [-0.103, -0.011] approx. p 0.008 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto - upsample: mean group acc -0.008 [-0.027, +0.010] approx. p 0.454 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto+upsample - upsample: worst group acc -0.033 [-0.068, -0.003] approx. p 0.036 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\ntto+upsample - upsample: mean group acc -0.008 [-0.024, +0.008] approx. p 0.310 (two-sided bootstrap tail; seed-averaged probabilities, 2000 draws)\n"
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "level": 0.25,
+ "metric": "|leak| RAD-DINO",
+ "primary": "TTO|TTO optimised (residual)",
+ "versus": "RadEdit-res|RadEdit (masked) (residual)",
+ "targets": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Pleural Effusion",
+  "Pneumothorax"
+ ],
+ "draws": 2000,
+ "primary result": {
+  "difference": -0.10562980970488128,
+  "95% CI": [
+   -0.1653286782052314,
+   -0.07596860952793341
+  ],
+  "p": 0.0010126582278481013,
+  "complete draws": 1974
+ },
+ "per target": {
+  "Atelectasis": {
+   "difference": -0.09169143214672197,
+   "95% CI": [
+    -0.25780021908380085,
+    -0.0499738748558201
+   ],
+   "p": 0.0010116337885685382,
+   "Holm p": 0.005997001499250375,
+   "complete draws": 1976
+  },
+  "Cardiomegaly": {
+   "difference": -0.11697229018294017,
+   "95% CI": [
+    -0.1704351795301529,
+    -0.0606975680454329
+   ],
+   "p": 0.0009995002498750624,
+   "Holm p": 0.005997001499250375,
+   "complete draws": 2000
+  },
+  "Consolidation": {
+   "difference": -0.069651468044442,
+   "95% CI": [
+    -0.16758253394407435,
+    -0.01657507859874217
+   ],
+   "p": 0.012993503248375811,
+   "Holm p": 0.012993503248375811,
+   "complete draws": 2000
+  },
+  "Edema": {
+   "difference": -0.1684790049339151,
+   "95% CI": [
+    -0.26743669947908677,
+    -0.09384278994700161
+   ],
+   "p": 0.001002004008016032,
+   "Holm p": 0.005997001499250375,
+   "complete draws": 1995
+  },
+  "Pleural Effusion": {
+   "difference": -0.12543162149357684,
+   "95% CI": [
+    -0.1642206483624194,
+    -0.07554219875683861
+   ],
+   "p": 0.0009995002498750624,
+   "Holm p": 0.005997001499250375,
+   "complete draws": 2000
+  },
+  "Pneumothorax": {
+   "difference": -0.06155304142769158,
+   "95% CI": [
+    -0.14728669584395712,
+    -0.037918829645326675
+   ],
+   "p": 0.001,
+   "Holm p": 0.005997001499250375,
+   "complete draws": 1999
+  }
+ },
+ "secondary": {
+  "TTO|TTO init (residual)": {
+   "|leak| RAD-DINO": {
+    "difference": 0.03944723976379227,
+    "95% CI": [
+     0.026402964678224956,
+     0.06999325263918531
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1997
+   },
+   "xrv unrelated |shift|": {
+    "difference": 0.009174837439226905,
+    "95% CI": [
+     0.005655772249283098,
+     0.015511324359494953
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1997
+   },
+   "xrv related |shift|": {
+    "difference": 0.00945221208593205,
+    "95% CI": [
+     0.0062914674623145974,
+     0.015468443496353826
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion"
+    ],
+    "complete draws": 2000
+   },
+   "lpips-alex to original": {
+    "difference": 0.0011248871951676483,
+    "95% CI": [
+     -0.0021128551771271383,
+     0.0154896143844323
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1997
+   },
+   "atypicality": {
+    "difference": 0.025918001515327204,
+    "95% CI": [
+     0.000978941327583654,
+     0.07212976751245531
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1997
+   },
+   "patient retrieval": {
+    "difference": -0.027913583648456197,
+    "95% CI": [
+     -0.06602821227398063,
+     -0.006142702956665472
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1997
+   },
+   "localisation": {
+    "difference": -0.11785962982472786,
+    "95% CI": [
+     -0.20833404054898494,
+     -0.03513158198560909
+    ],
+    "targets": [
+     "Cardiomegaly"
+    ],
+    "complete draws": 1948
+   }
+  },
+  "RadEdit-res|RadEdit (masked) (residual)": {
+   "|leak| RAD-DINO": {
+    "difference": 0.10562980970488128,
+    "95% CI": [
+     0.07596860952793341,
+     0.1653286782052314
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1974
+   },
+   "xrv unrelated |shift|": {
+    "difference": 0.027727507542250524,
+    "95% CI": [
+     0.02235326585144771,
+     0.03781583590900136
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1974
+   },
+   "xrv related |shift|": {
+    "difference": 0.029207450127956013,
+    "95% CI": [
+     0.01809487458117241,
+     0.047181197603338436
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion"
+    ],
+    "complete draws": 1974
+   },
+   "lpips-alex to original": {
+    "difference": 0.017243849614995383,
+    "95% CI": [
+     0.008340216901847752,
+     0.04070144893235873
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1974
+   },
+   "atypicality": {
+    "difference": 0.07701663938517421,
+    "95% CI": [
+     0.03542996971299938,
+     0.13882609741405558
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1974
+   },
+   "patient retrieval": {
+    "difference": -0.06991166983541357,
+    "95% CI": [
+     -0.15103101049679976,
+     -0.04161114859785562
+    ],
+    "targets": [
+     "Atelectasis",
+     "Cardiomegaly",
+     "Consolidation",
+     "Edema",
+     "Pleural Effusion",
+     "Pneumothorax"
+    ],
+    "complete draws": 1974
+   },
+   "localisation": {
+    "difference": 1.5474361362840656,
+    "95% CI": [
+     1.1922301487061746,
+     1.939888398435137
+    ],
+    "targets": [
+     "Cardiomegaly"
+    ],
+    "complete draws": 1948
+   }
+  }
+ }
+}
