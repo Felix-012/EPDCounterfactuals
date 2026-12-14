@@ -15,8 +15,8 @@ There are two levels of reproduction:
 
 ## 1. Paper numbers from the included metrics
 
-`paper_assets/data/` holds every aggregate the paper reports: matched curves per method, paired contrasts, report-level
-results, ablations and reversibility. These are small JSON files without images, reports or patient identifiers.
+`paper_assets/data/` holds every aggregate the paper reports: matched curves per method, paired contrasts, the reader
+study, ablations and reversibility. These are small JSON files without images, reports or patient identifiers.
 To regenerate all tables (LaTeX) and figures:
 
 ```bash
@@ -27,15 +27,16 @@ python scripts/paper_assets.py paper_assets/data out/
 
 | Paper | Source in `paper_assets/data/` | Produced by (section 2) |
 |---|---|---|
-| Table 1, Fig. 3 (p19, add / remove; reach, leakage, LPIPS, atypicality) | `table_p19_{add,remove}_{xrv,raddino}.json`, `table_related_*`, `table_cond_*` | `final_eot4.sh`, `related_runs.sh`, `prism_runs.sh`, `baselines.sh` |
-| Table 2, Fig. 6 (full MIMIC test set, CheXpert add / remove) | `table_full_*`, `table_chexpert_*`, `table_chexpert_remove_*` | `final_eot4.sh`, `chexpert_removal.sh`, `prism_runs.sh`, `baselines.sh` |
-| Paired contrasts (Fig. 4, Table 5) | `contrasts/*.json` | `compare_methods.py`, called by `final_eot4.sh eval` and `chexpert_removal.sh eval` |
-| Report-level evaluation (Fig. 1 rates, Fig. 5, Table 6) | `chexone.json` | `vlm_reports.py`, called by `final_eot4.sh eval` |
-| Ablations (Table 7, Fig. 7) | `ablations/*.json`; one transformation per step: `paper_assets/data_frozen/table_p19_add_*.json` | see "Ablations" below |
-| Adjustment set: confounding bias (Table 7, last block; `tables.tex`: `tab:adjustment`) | `ablations/pareto_adjust_{add,remove,full,chexpert}_*.json`, `contrasts/adjust-*.json` | `adjustment_runs.sh` |
+| Fig. 1 (teaser): leakage panel / example images | `table_chexpert_xrv.json`, `table_chexpert_remove_xrv.json` / not included (CheXpert images) | `figure_teaser.py` / `teaser_example.py` |
+| Table 1, Tables 4–5, Fig. 3 (p19, add / remove; reach, leakage, LPIPS, atypicality) | `table_p19_{add,remove}_{xrv,raddino}.json`, `table_related_*`, `table_cond_*` | `final_eot4.sh`, `related_runs.sh`, `prism_runs.sh`, `baselines.sh` |
+| Table 2, Fig. 7 (full MIMIC test set, CheXpert add / remove) | `table_full_*`, `table_chexpert_*`, `table_chexpert_remove_*` | `final_eot4.sh`, `chexpert_removal.sh`, `prism_runs.sh`, `baselines.sh` |
 | Qualitative comparison (Fig. 4): randomly drawn CheXpert images, findings and per-method settings | not included (CheXpert images) | `random_selection.py` |
-| Reversibility (Table 8) | `reversibility.json` | `final_eot4.sh` (`e4-rev-*`), `baselines.sh reverse` |
-| Runtimes (Table 1, Table 7) | `RUNTIME` and `TIMING` in `scripts/paper_assets.py` | `time_methods.sh` |
+| Reader study (Table 3, Appendix C) | `reader_study.json` | `reader_study.py` (packet, in `final_eot4.sh eval`), `reader_analysis.py`; see "Reader study" below |
+| Paired contrasts (Fig. 5, Table 6) | `contrasts/*.json` | `compare_methods.py`, called by `final_eot4.sh eval` and `chexpert_removal.sh eval` |
+| Ablations (Table 7, Fig. 8) | `ablations/*.json`; one transformation per step: `paper_assets/data_frozen/table_p19_add_*.json` | see "Ablations" below |
+| Adjustment set: confounding bias (Table 8; `tables.tex`: `tab:adjustment`) | `ablations/pareto_adjust_{add,remove,full,chexpert}_*.json`, `contrasts/adjust-*.json` | `adjustment_runs.sh` |
+| Reversibility (Table 9) | `reversibility.json` | `final_eot4.sh` (`e4-rev-*`), `baselines.sh reverse` |
+| Runtimes (Table 1, Table 7, Fig. 8) | `RUNTIME` and `TIMING` in `scripts/paper_assets.py` | `time_methods.sh` |
 
 Definitions:
 - **Reach:** the largest level of the real gap, in steps of 0.05, that a method attains for all six findings.
@@ -57,7 +58,7 @@ Reach, matched values and rows are computed by `scripts/pareto_figure.py` (`--in
 | MIMIC-CXR 2.0.0 reports; MIMIC-IV 3.1 `patients`, `admissions`, `icustays`, `omr` (covariates) | PhysioNet, credentialed access | `MIMIC_CXR_REPORTS`, `$CFX_DATA/mimic_meta/` |
 | Impression section per image (`dicom_id,impression` CSV; text-conditioning baseline) | parsed from the MIMIC-CXR reports | `MIMIC_METADATA` |
 | CheXpert-v1.0 (validation set: external test set) | Stanford AIMI | `CHEXPERT_ROOT` |
-| MedSigLIP, RAD-DINO, RadEdit, PRISM, CheXOne, torchxrayvision weights | Hugging Face / pip (some gated; accept the licences) | HF cache |
+| MedSigLIP, RAD-DINO, RadEdit, PRISM, torchxrayvision weights | Hugging Face / pip (some gated; accept the licences) | HF cache |
 | Our decoder (optional; otherwise trained in step 1) | Hugging Face: [`FelixNuetzel/epd-medsiglip-decoder`](https://huggingface.co/FelixNuetzel/epd-medsiglip-decoder) | `$CFX_RUNS/rae-medsiglip-xl-tau0-ft-v1/` |
 
 The paths are set by environment variables (`cfx/paths.py`):
@@ -67,7 +68,7 @@ export CFX_DATA=/abs/path/to/prepared/data CFX_RUNS=/abs/path/to/runs   # absolu
 export MIMIC_CXR_JPG=... MIMIC_CXR_REPORTS=... MIMIC_METADATA=... CHEXPERT_ROOT=...
 export CFX_PY=$(which python)         # main environment (requirements.txt)
 export PRISM_PY=/path/to/prism/python # PRISM baseline (requirements-prism.txt: diffusers 0.24)
-export RADGRAPH_PY=/path/to/rg/python # CheXOne report judge and RadGraph-XL (requirements-radgraph.txt)
+export RADGRAPH_PY=/path/to/rg/python # RadGraph-XL concept mining (requirements-radgraph.txt; not needed for the paper results)
 ```
 
 Prepared data under `$CFX_DATA`:
@@ -100,7 +101,7 @@ bash scripts/baselines.sh dscm; bash scripts/baselines.sh reverse; bash scripts/
 bash scripts/prism_runs.sh worker <gpu>; bash scripts/prism_runs.sh eval <gpu>   # PRISM (p19 add / remove, CheXpert add)
 bash scripts/related_runs.sh vae; bash scripts/related_runs.sh eval   # linear SCM in a VAE latent (EPD with Procrustes / projection directions: final_eot4.sh)
 
-# 4. our method (final setting) on p19, the full test set and CheXpert; judges, contrasts, CheXOne
+# 4. our method (final setting) on p19, the full test set and CheXpert; judges, contrasts, reader-study packet
 bash scripts/final_eot4.sh worker <gpu>; bash scripts/final_eot4.sh eval
 bash scripts/chexpert_removal.sh worker <gpu>; bash scripts/chexpert_removal.sh eval
 bash scripts/init_ablation.sh worker <gpu>; bash scripts/init_ablation.sh eval <gpu>
@@ -112,6 +113,8 @@ VARIANT=e4 bash scripts/paper_data.sh paper_assets/data
 VARIANT=frozen bash scripts/paper_data.sh paper_assets/data_frozen
 python scripts/paper_assets.py paper_assets/data out/
 python scripts/random_selection.py $CFX_RUNS/figures/random   # images and values of Fig. 4 (seed 0)
+python scripts/teaser_example.py $CFX_RUNS/figures/teaser        # example images of Fig. 1 (pleural effusion, s = 8)
+python scripts/figure_teaser.py $CFX_RUNS/figures/teaser paper_assets/data --out out/figures
 ```
 
 Our method in a single run (here: add pleural effusion to 32 p19 test images, strengths 1–16):
@@ -123,6 +126,21 @@ python scripts/tto_counterfactuals.py $CFX_RUNS/demo --decoder $CFX_RUNS/rae-med
 python scripts/residual_variant.py $CFX_RUNS/demo $CFX_RUNS/res-demo        # x' = x + D(u*) - D(t)
 python scripts/evaluate_counterfactuals.py TTO=$CFX_RUNS/res-demo --out $CFX_RUNS/eval-demo
 ```
+
+### Reader study
+
+`final_eot4.sh eval` builds the blinded packet with `scripts/reader_study.py` (`$CFX_RUNS/reader-study-v6`): an offline
+HTML viewer (`scripts/reader_viewer.html`) with the images under `packet/`, and the unblinding key, operating points and
+the prespecified analysis (`scripts/reader_PROTOCOL.md`) under `key/`. Ours, RadEdit and PRISM edit the same p19 images
+at the saved setting closest to 0.8 of the real XRV gap; the packet adds unedited images for realism, null pairs,
+longitudinal pairs and unannounced repeats. The packet contains MIMIC-CXR images: share it only with credentialed
+readers. The reader's exported CSV is scored with
+
+```bash
+python scripts/reader_analysis.py answers.csv $CFX_RUNS/reader-study-v6/key --out reader_study.json
+```
+
+`paper_assets/data/reader_study.json` holds the result of the paper's study (one medical expert), without per-item answers.
 
 ### Ablations
 

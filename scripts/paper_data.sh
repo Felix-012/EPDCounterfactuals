@@ -19,7 +19,7 @@ if [ $VARIANT = e4 ]; then
   EST_ADD=""; EST_RM=""
   for e in procrustes projection; do L=$([ $e = procrustes ] && echo PROC || echo PROJ); for h in a b; do
     EST_ADD="$EST_ADD $L=$R/res-e4-est-$e-add-p19-$h"; EST_RM="$EST_RM $L=$R/res-e4-est-$e-rm-p19-$h"; done; done
-  EF=$R/eval-final-e4; export CHEXONE=vlm-reports/final_e4_prism_all_settings.json OURS_RUNS="res-e4-add-p19-a res-e4-add-p19-b" REV_RUNS="e4-rev-p19-a e4-rev-p19-b"
+  EF=$R/eval-final-e4; export OURS_RUNS="res-e4-add-p19-a res-e4-add-p19-b" REV_RUNS="e4-rev-p19-a e4-rev-p19-b"
 elif [ $VARIANT = frozen ]; then
   ADD="TTO=$R/res-tto-steps50-lr003-p19-a TTO=$R/res-tto-steps50-lr003-p19-b TTO=$R/res-tto50-s16-p19-a TTO=$R/res-tto50-s16-p19-b"  # s 1 2 4 8 + 16 (added 2026-11-26)
   RM="TTO=$R/res-rm-tto50-p19-a TTO=$R/res-rm-tto50-p19-b TTO=$R/res-rm-tto50-s16-p19-a TTO=$R/res-rm-tto50-s16-p19-b"
@@ -27,7 +27,7 @@ elif [ $VARIANT = frozen ]; then
   CX="TTO=$R/res-cx-tto50-a TTO=$R/res-cx-tto50-b"; REFIT="Refit=$R/res-cx-tto50-refit-a Refit=$R/res-cx-tto50-refit-b"
   EST_ADD="PROC=$R/res-est50-procrustes-add-p19-a PROC=$R/res-est50-procrustes-add-p19-b PROJ=$R/res-est50-projection-add-p19-a PROJ=$R/res-est50-projection-add-p19-b"
   EST_RM="PROC=$R/res-est50-procrustes-rm-p19-a PROC=$R/res-est50-procrustes-rm-p19-b PROJ=$R/res-est50-projection-rm-p19-a PROJ=$R/res-est50-projection-rm-p19-b"
-  EF=$R/eval-final; export CHEXONE=vlm-reports/final_all_settings.json OURS_RUNS="res-tto-steps50-lr003-p19-a res-tto-steps50-lr003-p19-b" REV_RUNS="rev-tto50-p19-a rev-tto50-p19-b"
+  EF=$R/eval-final; export OURS_RUNS="res-tto-steps50-lr003-p19-a res-tto-steps50-lr003-p19-b" REV_RUNS="rev-tto50-p19-a rev-tto50-p19-b"
 else echo "VARIANT: frozen | e4"; exit 2; fi
 echo "variant: $VARIANT" > $OUT/VARIANT
 METRICS=("|leak| RAD-DINO" "|leak| MedSigLIP" "xrv related |shift|" "xrv unrelated |shift|" "lpips-alex to original" "atypicality" "patient retrieval" "localisation")
@@ -99,20 +99,12 @@ if [ $VARIANT = e4 ]; then
 fi
 # initialisation ablation (scripts/init_ablation.sh; validate split, eot4 setting, addition)
 for a in xrv raddino; do [ -f $R/eval-initabl/pareto_add_$a.json ] && cp $R/eval-initabl/pareto_add_$a.json $OUT/ablations/pareto_init_$a.json; done
-# CheXOne, per-image distributions, reversibility, mitigation: small summaries
+# per-image distributions, reversibility, mitigation: small summaries
 $PY - "$OUT" <<'EOF'
 import json, glob, os, sys, statistics as st
 from pathlib import Path
 import numpy as np, polars as pl
 OUT = Path(sys.argv[1]); R = Path(os.environ.get("CFX_RUNS", "runs"))
-# CheXOne: pooled over eligible rows per method / direction / strength, and per target
-rows = json.load(open(R / os.environ["CHEXONE"]))["rows"]
-d = pl.DataFrame([{k: v for k, v in r.items() if "report" not in k and "parsed" not in k} for r in rows]).filter(pl.col("eligible"))
-d = d.with_columns(pl.col("setting").str.extract(r"(?:s|d)=([0-9.]+)").alias("strength"))
-agg = lambda g: g.agg(pl.len().alias("n"), pl.col("success").mean(), pl.col("other findings changed").mean().alias("other"),  # noqa: E731
-                      pl.col("devices changed").mean().alias("devices"), pl.col("xrv shift / gap (setting mean)").mean().alias("level"))
-json.dump({"pooled": agg(d.group_by("method", "direction", "strength")).to_dicts(),
-           "per target": agg(d.group_by("method", "direction", "target", "strength")).to_dicts()}, open(OUT / "chexone.json", "w"), indent=1)
 # per-image |leak| RAD-DINO and LPIPS-Alex at the setting closest to 0.5 of the real XRV gap, p19 add, rows shared by all methods
 runs = {"Ours": os.environ["OURS_RUNS"].split(), "RadEdit (masked)": ["baselines-radedit-p19"],
         "SDEdit": ["res-baselines-diffusion-p19-v2"], "DDIM inversion": ["res-baselines-diffusion-p19-v2"], "Latent Shift": ["baselines-latent-p19"],

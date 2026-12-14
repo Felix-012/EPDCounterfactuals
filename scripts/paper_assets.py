@@ -36,7 +36,7 @@ plt.rcParams.update({
 INK, INK2 = "#1f2937", "#6b7280"
 OURS = "#d6336c"
 STYLE = {  # validated: #d6336c,#1e88a8,#e39400,#6a4fc8,#3f9b3a (adjacent pairs) + neutral grey for the AE reference
-    "Ours": dict(color=OURS, marker="o"), "Ours (CheXpert refit)": dict(color="#9c2350", marker="o"),
+    "Ours": dict(color=OURS, marker="o"),
     "RadEdit (masked)": dict(color="#1e88a8", marker="s"), "DDIM inversion": dict(color="#e39400", marker="^"),
     "SDEdit": dict(color="#6a4fc8", marker="D"), "Latent Shift": dict(color="#3f9b3a", marker="v"),
     "AE ridge + cov.": dict(color="#8a919c", marker="X"), "DSCM": dict(color="#6a4fc8", marker="P"), "PRISM": dict(color="#a0522d", marker="h"),
@@ -160,9 +160,17 @@ ABSENT = {}  # panel letter -> methods in the data that reach no level on every 
 
 def absent_note(panels=None):
     items = [(k, v) for k, v in ABSENT.items() if v and (panels is None or k in panels)]
-    if not items:
-        return ""
-    return " Names at the origin: methods that do not reach 5\\% of the real effect on every finding (no curve)."
+    note = " In parentheses: reach on the panel's effect axis."
+    return note + (" At the origin: methods that do not reach 5\\% of the real effect on every finding (no curve)." if items else "")
+
+
+SHORT = {"RadEdit (masked)": "RadEdit", "DDIM inversion": "DDIM inv.", "AE ridge + cov.": "AE SCM"}
+DISPLAY = {"AE ridge + cov.": "Linear SCM, AE latent"}  # same run as the related-work row of that name (paper name)
+
+
+def curve_label(d, m, dagger=False):
+    """Direct label of a curve: short name and its reach on the panel's effect axis (all six findings), e.g. "PRISM (0.30)"."""
+    return f"{SHORT.get(m, m)}{' †' if dagger else ''} ({reach(d, m):.2f})"
 
 
 def pareto_panel(ax, d, metric, title, methods, xlabel, not_independent=(), label_ends=True, ylim=None, better=True):
@@ -190,14 +198,13 @@ def pareto_panel(ax, d, metric, title, methods, xlabel, not_independent=(), labe
         ax.plot(xs[every - 1 :: every], ys[every - 1 :: every], ls="none", marker=st["marker"], ms=4.2 if ours else 3.4,
                 mfc="white" if dashed else st["color"], mec="white" if top else st["color"], mew=0.6 if top else 0.9, zorder=6 if ours else (7 if top else 3))
         if label_ends:
-            short = {"Ours (CheXpert refit)": "Ours, refit"}.get(m, m)
             ex, ey = xs[-1], ys[-1]
-            LABELS.setdefault(ax, []).append((ex, ey, short + (" †" if dashed else ""), st["color"] if ours else INK, ours))
+            LABELS.setdefault(ax, []).append((ex, ey, curve_label(d, m, dashed), st["color"] if ours else INK, ours))
         handles.append(Line2D([], [], color=st["color"], lw=2.6 if ours else 1.2, ls="--" if dashed else "-", marker=st["marker"],
                               ms=4, mfc="white" if dashed else st["color"], label=m + (" †" if dashed else "")))
     for k, (m, st) in enumerate(at_origin):
         ax.plot([0], [0], ls="none", marker=st["marker"], ms=4.5, mfc="white", mec=st["color"], mew=1.0, zorder=9, clip_on=False)
-        ax.annotate(m + (" †" if m in not_independent else ""), (0, 0), xytext=(7, 3 + 9 * k), textcoords="offset points", fontsize=6.5, color=INK,
+        ax.annotate(curve_label(d, m, m in not_independent), (0, 0), xytext=(7, 3 + 9 * k), textcoords="offset points", fontsize=6.5, color=INK,
                     va="bottom", ha="left", zorder=9, bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9),
                     arrowprops=dict(arrowstyle="-", color="#9ca3af", lw=0.5, shrinkA=0, shrinkB=3) if k else None)
     ax.set_xlim(0, xmax * 1.25 if label_ends else xmax)
@@ -252,7 +259,7 @@ fig, axes = plt.subplots(1, 3, figsize=(FULL_W, 2.4)); ABSENT.clear(); PARTIAL.c
 pareto_panel(axes[0], load("table_full_xrv.json"), "|leak| RAD-DINO", "(a) MIMIC full test", ["Ours", "DDIM inversion", "SDEdit", "Latent Shift", "AE ridge + cov."],
              "effect / real gap", not_independent=("Latent Shift",), better=False)
 pareto_panel(axes[1], load("table_chexpert_xrv.json"), "|leak| RAD-DINO", "(b) CheXpert (external)",
-             ["Ours", "Ours (CheXpert refit)", "PRISM", "RadEdit (masked)", "DDIM inversion", "Latent Shift", "AE ridge + cov."], "effect / real gap",
+             ["Ours", "PRISM", "RadEdit (masked)", "DDIM inversion", "Latent Shift", "AE ridge + cov."], "effect / real gap",
              not_independent=("Latent Shift",), better=False)
 CXR = (DATA / "table_chexpert_remove_xrv.json").exists()
 if CXR:  # removal on CheXpert (scripts/chexpert_removal.sh)
@@ -270,11 +277,11 @@ place_labels(fig)
 CAPTIONS["pareto_generalisation"] = ((
     "Generalisation (XRV effect axis). (a) Adding a finding on the MIMIC-CXR full official test set, 128 images per finding; the diffusion "
     "baselines are training-exposed here (RadEdit's model was trained on p10--p18). (b) Adding a finding on the CheXpert validation set, 64 per finding: directions, "
-    "decoder and judges fitted on MIMIC (\\emph{Ours}), or directions refitted on CheXpert train. (c) Removing a finding on CheXpert validation (every positive image, "
+    "decoder and judges fitted on MIMIC. (c) Removing a finding on CheXpert validation (every positive image, "
     "at most 64 per finding). Shaded: the region our front dominates. $^\\dagger$As in Figure~\\ref{fig:pareto_main}.") if CXR else (
     "Generalisation (adding a finding, XRV effect axis). (a) MIMIC-CXR full official test set, 128 images per finding; the diffusion "
     "baselines are training-exposed here (RadEdit's model was trained on p10--p18). (b, c) CheXpert validation set, 64 per finding: directions, decoder and judges "
-    "fitted on MIMIC (\\emph{Ours}), or directions refitted on CheXpert train. Shaded: the region our front dominates. $^\\dagger$As in Figure~\\ref{fig:pareto_main}.")) + absent_note()
+    "fitted on MIMIC. Shaded: the region our front dominates. $^\\dagger$As in Figure~\\ref{fig:pareto_main}.")) + absent_note()
 save(fig, "pareto_generalisation")
 
 # ---------------------------------------------------------------- Figure: raincloud of per-image leakage
@@ -328,7 +335,6 @@ rows = [("compare-add", "vs RadEdit · add · p19"), ("compare-remove", "vs RadE
         ("compare-prism-chexpert-remove", "vs PRISM · remove · CheXpert"),
         ("compare-full-exposed", "vs SDEdit · add · full test (exposed)"),
         ("compare-peng-add", "vs linear SCM, VAE latent · add"), ("compare-peng-remove", "vs linear SCM, VAE latent · remove"),
-        ("compare-cond-add", "vs linear SCM, text cond. · add"), ("compare-cond-remove", "vs linear SCM, text cond. · remove"),
         ("compare-procrustes-add", "vs Procrustes direction, our EPD · add"), ("compare-projection-add", "vs projection direction, our EPD · add"),
         ("compare-dscm-add", "vs DSCM · add · effusion"), ("compare-dscm-remove", "vs DSCM · remove · effusion")]
 fig, ax = plt.subplots(figsize=(FULL_W, 5.2))
@@ -375,48 +381,6 @@ CAPTIONS["forest_contrasts"] = ("Paired contrasts of per-image confounder leakag
     "Diamonds: pooled over the findings both methods reach, with 95\\% CI; small markers: single findings (hollow: not significant after Holm correction). "
     "DSCM covers pleural effusion only; the full-test contrast is training-exposed for the baseline.")
 save(fig, "forest_contrasts")
-
-# ---------------------------------------------------------------- Figure: CheXOne report judge front
-cx = load("chexone.json")["pooled"]
-lab = {"TTO": "Ours", "RadEdit": "RadEdit (masked)", "LS": "Latent Shift", "PRISM": "PRISM"}
-fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.45))
-for ax, direction, title in zip(axes, ("add", "remove"), ("(a) Add finding", "(b) Remove finding")):
-    null = [r for r in cx if r["method"] == "null" and r["direction"] == direction]
-    for meth in ("RadEdit", "LS", "PRISM", "TTO"):
-        pts = sorted([r for r in cx if r["method"] == meth and r["direction"] == direction], key=lambda r: float(r["strength"]))
-        if not pts:
-            continue
-        name = lab[meth]
-        st = STYLE[name]
-        ours = meth == "TTO"
-        xs, ys = [r["success"] for r in pts], [r["other"] for r in pts]
-        if ours:
-            ax.plot(xs, ys, color="white", lw=5, zorder=4)
-            # dominated region: less success at more collateral
-            xx = np.concatenate([[0], xs]); yy = np.concatenate([[null[0]["other"] if null else 0], ys])
-            ax.fill_between(xx, yy, 3, color=OURS, alpha=0.07, lw=0, zorder=0)
-        ax.plot(xs, ys, color=st["color"], lw=2.6 if ours else 1.2, marker=st["marker"], ms=4.5 if ours else 3.6, zorder=5 if ours else 3,
-                mec="white" if ours else st["color"], mew=0.6)
-        for r, x, yv in zip(pts, xs, ys):
-            if ours:
-                ax.annotate(("s=" if meth != "RadEdit" else "d=") + r["strength"], (x, yv), xytext=(3, -7 if ours else 3), textcoords="offset points",
-                            fontsize=6, color=st["color"] if ours else INK2)
-        ax.annotate(name, (xs[-1], ys[-1]), xytext=(5, -9) if meth == "PRISM" else (4, 6), textcoords="offset points", fontsize=7, color=st["color"] if ours else INK,
-                    fontweight="bold" if ours else "normal")
-    if null:
-        ax.plot(null[0]["success"], null[0]["other"], marker="x", color=INK2, ms=6, ls="none")
-        ax.annotate("null (±1 grey level)", (null[0]["success"], null[0]["other"]), xytext=(5, -2), textcoords="offset points", fontsize=6.3, color=INK2)
-    ax.set_xlim(0, 1.05)
-    ax.set_ylim(0, 1.75)
-    ax.set_title(title, loc="left", fontweight="bold")
-    ax.set_xlabel("target success (report gains / loses the finding)")
-    ax.grid(True, axis="y")
-axes[0].set_ylabel("other findings changed per report")
-fig.tight_layout(w_pad=1.2)
-CAPTIONS["chexone_front"] = ("Report-level judge: an independent report generator (CheXOne) writes a findings section for the original and for the counterfactual, "
-    "parsed with RadGraph-XL. Target success: the counterfactual's report gains (a) or loses (b) the finding; collateral: other findings whose reported status changes. "
-    "Points: strengths; p19, eligible rows pooled (163 add, 79 remove). Null: the original with $\\pm$1 grey level of noise (the generator's own instability).")
-save(fig, "chexone_front")
 
 # ---------------------------------------------------------------- Figure: cost vs quality (EPD steps)
 TIMING = {"0 steps (direct decode)": 0.05, "25 steps": 1.75, "50 steps": 3.49, "100 steps": 6.92, "200 steps, lr 0.003 (main)": 13.92}  # s / image, A100, batch 8
@@ -529,8 +493,7 @@ def cited(m, name=None):
 
 
 EDITORS = ["PRISM", "RadEdit (masked)", "SDEdit", "DDIM inversion", "Latent Shift"]  # DDIM inversion: text-guided, RadEdit's model (not PRISM)
-RELATED = [("Linear SCM, VAE latent", "Linear SCM, VAE latent~\\citep{peng2025latent}"), ("Linear SCM, AE latent", "Linear SCM, AE latent~\\citep{peng2025latent}"),
-           ("Linear SCM, text conditioning", "Linear SCM, text conditioning$^\\ddagger$")]
+RELATED = [("Linear SCM, VAE latent", "Linear SCM, VAE latent~\\citep{peng2025latent}"), ("Linear SCM, AE latent", "Linear SCM, AE latent~\\citep{peng2025latent}")]  # text-conditioning SCM dropped from the paper (2026-12-07)
 DIRECTIONS = [("Procrustes direction", "Procrustes direction~\\citep{bender2026DiDAE}"), ("Projection direction", "Projection direction~\\citep{shen2020interpreting}")]  # decoded with our EPD
 
 
@@ -580,7 +543,7 @@ def main_table(name, caption, label, methods):
     cols = [(h, bold_best(v, lower, skip=dep), lower) for h, v, lower in cols]
     t = [f"\\begin{{table}}[t]\\centering\\small", f"\\caption{{{caption}}}\\label{{{label}}}", "\\setlength{\\tabcolsep}{4pt}",
          "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{l" + "r" * len(cols) + "}", "\\toprule",
-         "Method & " + " & ".join(h for h, _, _ in cols) + " \\\\", "\\midrule"]
+         "Method & " + " & ".join(h + ("$\\downarrow$" if lower else "$\\uparrow$") for h, _, lower in cols) + " \\\\", "\\midrule"]
     for i, m in enumerate(methods):
         nm = m.replace("Latent Shift", "Latent Shift$^\\dagger$")
         if m == "Ours":
@@ -592,7 +555,7 @@ def main_table(name, caption, label, methods):
 
 CAP = ("Rows shared by all methods. Reach: largest effect reached on the XRV / held-out RAD-DINO axis (fraction of the real gap). At 25\\% (Leak 50\\%: 50\\%) "
        "of the real XRV effect: Leak, confounder leakage (held-out RAD-DINO probes); Unrel./Rel., unrelated / related XRV findings changed; LPIPS (AlexNet) "
-       "to the original; Atyp., atypicality; Pat.\\ ret., patient retrieval. Bold: best; underlined: second best; $^\\dagger$not independently judged; --: not reached by any finding; $^{k/6}$: mean over the $k$ findings that reach it (not ranked).")
+       "to the original; Atyp., atypicality; Pat.\\ ret., patient retrieval. Bold: best; underlined: second best; $^\\dagger$not independently judged (not ranked); --: not reached by any finding; $^{k/6}$: mean over the $k$ findings that reach it (not ranked).")
 tex += main_table("p19_add", "Adding a finding (MIMIC-CXR p19, all metrics). " + CAP, "tab:main-add", MAIN)
 tex += main_table("p19_remove", "Removing a finding (MIMIC-CXR p19, all metrics). " + CAP, "tab:main-remove", MAIN)
 
@@ -614,10 +577,10 @@ def compact_main():
          "\\caption{Adding and removing a finding (MIMIC-CXR p19). Reach: largest effect on the XRV / held-out RAD-DINO axis (fraction of the real gap); "
          "leakage (held-out RAD-DINO probes), LPIPS and atypicality at 25\\% of the real XRV effect. --: not reached by any finding; $^{k/6}$: mean over the $k$ findings that reach it (not ranked). Bold: best; underlined: second best; "
          "Time: seconds per counterfactual on one A100 (per-image inversion or optimisation included). "
-         "$^\\dagger$gradient from the XRV family; $^\\ddagger$rows with report text (88\\%).}\\label{tab:main}",
+         "$^\\dagger$gradient from the XRV family (not ranked); $^\\ddagger$rows with report text (88\\%).}\\label{tab:main}",
          "\\setlength{\\tabcolsep}{3pt}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{l" + "r" * 11 + "}", "\\toprule",
          " & \\multicolumn{5}{c}{Add} & \\multicolumn{5}{c}{Remove} \\\\ \\cmidrule(lr){2-6}\\cmidrule(lr){7-11}",
-         "Method & \\multicolumn{2}{c}{Reach$\\uparrow$} & Leak$\\downarrow$ & LPIPS$\\downarrow$ & Atyp.$\\downarrow$ & \\multicolumn{2}{c}{Reach$\\uparrow$} & Leak$\\downarrow$ & LPIPS$\\downarrow$ & Atyp.$\\downarrow$ & Time \\\\",
+         "Method & \\multicolumn{2}{c}{Reach$\\uparrow$} & Leak$\\downarrow$ & LPIPS$\\downarrow$ & Atyp.$\\downarrow$ & \\multicolumn{2}{c}{Reach$\\uparrow$} & Leak$\\downarrow$ & LPIPS$\\downarrow$ & Atyp.$\\downarrow$ & Time$\\downarrow$ \\\\",
          " & XRV & RAD & & & & XRV & RAD & & & & (s) \\\\", "\\midrule"]
     for i, (m, name) in enumerate(rows):
         if i == 0:
@@ -643,10 +606,10 @@ def gen_table():
     t = ["\\begin{table}[t]\\centering\\small", "\\caption{Generalisation. MIMIC-CXR full official test set (adding a finding; 128 per finding; diffusion baselines "
          "training-exposed) and CheXpert validation (directions, decoder and judges from MIMIC; adding: 64 per finding" + (
          "; removing: every positive image, at most 64 per finding (edema 42, consolidation 32, pneumothorax 7)" if cxr else "") +
-         "). Values at 25\\% of the real XRV effect; --: not reached by any finding or not run; $^{k/6}$: mean over the $k$ findings that reach it (not ranked). Bold: best; underlined: second best.}\\label{tab:generalisation}",
+         "). Values at 25\\% of the real XRV effect; --: not reached by any finding or not run; $^{k/6}$: mean over the $k$ findings that reach it (not ranked). Bold: best; underlined: second best; $^\\dagger$not independently judged (not ranked).}\\label{tab:generalisation}",
          "\\setlength{\\tabcolsep}{4pt}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{l" + "rrr" * len(blocks) + "}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{b}}}" for b, _ in blocks) + " \\\\ " + "".join(f"\\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(len(blocks))),
-         "Method & " + " & ".join(["Reach & Leak & LPIPS"] * len(blocks)) + " \\\\", "\\midrule"]
+         "Method & " + " & ".join(["Reach$\\uparrow$ & Leak$\\downarrow$ & LPIPS$\\downarrow$"] * len(blocks)) + " \\\\", "\\midrule"]
     cols = []
     for _, d in blocks:
         cols += [[fmt(reach(d, m), 2) if m in d else "--" for m in ms], [cell(d, m, "|leak| RAD-DINO", 0.25) for m in ms],
@@ -656,7 +619,7 @@ def gen_table():
     for i, m in enumerate(ms):
         if m == "Ours":
             t.append("\\midrule")
-        t.append(("\\rowcolor{gray!12} \\textbf{Ours}" if m == "Ours" else cited(m, m.replace("Latent Shift", "Latent Shift$^\\dagger$"))) + " & " + " & ".join(c[i] for c in cols) + " \\\\")
+        t.append(("\\rowcolor{gray!12} \\textbf{Ours}" if m == "Ours" else cited(m, DISPLAY.get(m, m).replace("Latent Shift", "Latent Shift$^\\dagger$"))) + " & " + " & ".join(c[i] for c in cols) + " \\\\")
     return t + ["\\bottomrule", "\\end{tabular}" + ("}" if any("resizebox" in x for x in t) else ""), "\\end{table}", ""]
 
 
@@ -666,21 +629,19 @@ tex += gen_table()
 def contrast_table():
     names = [("compare-add", "RadEdit (masked)", "add", "p19"), ("compare-add-prespecified", "RadEdit (masked), decoded output$^\\ast$", "add", "p19"),
              ("compare-add-residual", "RadEdit (masked), residual", "add", "p19"), ("compare-remove", "RadEdit (masked)", "remove", "p19"),
-             ("compare-remove-prespecified", "RadEdit (masked), decoded output$^\\ast$", "remove", "p19"), ("compare-cond-add", "conditioning ridge (impression or findings)", "add", "p19"),
+             ("compare-remove-prespecified", "RadEdit (masked), decoded output$^\\ast$", "remove", "p19"),
              ("compare-prism-add", "PRISM (residual)", "add", "p19"), ("compare-prism-remove", "PRISM (residual)", "remove", "p19"),
              ("compare-peng-add", "linear SCM, VAE latent (Peng et al.)", "add", "p19"), ("compare-peng-remove", "linear SCM, VAE latent (Peng et al.)", "remove", "p19"),
              ("compare-procrustes-add", "Procrustes direction (DiDAE), our EPD", "add", "p19"), ("compare-procrustes-remove", "Procrustes direction (DiDAE), our EPD", "remove", "p19"),
              ("compare-projection-add", "projection direction (InterFaceGAN), our EPD", "add", "p19"), ("compare-projection-remove", "projection direction (InterFaceGAN), our EPD", "remove", "p19"),
-             ("compare-cond-remove", "conditioning ridge", "remove", "p19"),
              ("compare-dscm-add", "DSCM (effusion only)", "add", "p19"), ("compare-dscm-remove", "DSCM (effusion only)", "remove", "p19"),
              ("compare-chexpert", "RadEdit (masked)", "add", "CheXpert"), ("compare-chexpert-remove", "RadEdit (masked)", "remove", "CheXpert"),
              ("compare-prism-chexpert", "PRISM (residual)", "add", "CheXpert"), ("compare-prism-chexpert-remove", "PRISM (residual)", "remove", "CheXpert"),
-             ("compare-chexpert-refit", "refit on CheXpert $-$ MIMIC directions", "add", "CheXpert"),
              ("compare-full-exposed", "SDEdit (training-exposed)", "add", "MIMIC full")]
     t = ["\\begin{table}[t]\\centering\\small", "\\caption{Paired contrasts of per-image confounder leakage (held-out RAD-DINO probes) at 25\\% of the real XRV effect: "
          "ours $-$ baseline, patient-level bootstrap (2{,}000 draws), findings both methods reach; Holm-adjusted per finding. "
          "$^\\ast$The contrast prespecified before the removal and final runs (decoded output instead of the residual).}\\label{tab:contrasts}",
-         "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{lllrrr}", "\\toprule", "Baseline & Edit & Data & Difference [95\\% CI] & $p$ & Sig./findings \\\\", "\\midrule"]
+         "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{lllrrr}", "\\toprule", "Baseline & Edit & Data & Difference$\\downarrow$ [95\\% CI] & $p$ & Sig./findings \\\\", "\\midrule"]
     for key, name, edit, data in names:
         c = contr.get(key)
         if not c or c["primary result"]["difference"] is None or not math.isfinite(c["primary result"]["difference"]):
@@ -694,32 +655,6 @@ def contrast_table():
 
 
 tex += contrast_table()
-
-
-def chexone_table():
-    pooled = load("chexone.json")["pooled"]
-    t = ["\\begin{table}[t]\\centering\\small", "\\caption{Report-level judge (CheXOne findings, parsed with RadGraph-XL): success = the report of the counterfactual "
-         "gains (add) / loses (remove) the target; other = other findings whose reported status changes, per report. p19, eligible rows pooled. "
-         "Null: the original with $\\pm$1 grey level of noise.}\\label{tab:chexone}", "\\begin{tabular}{llrrrr}", "\\toprule",
-         "Method & Strength & \\multicolumn{2}{c}{Add (163 rows)} & \\multicolumn{2}{c}{Remove (79 rows)} \\\\ \\cmidrule(lr){3-4}\\cmidrule(lr){5-6}",
-         " & & success & other & success & other \\\\", "\\midrule"]
-    for meth, name in (("PRISM", "PRISM"), ("RadEdit", "RadEdit (masked)"), ("LS", "Latent Shift"), ("TTO", "\\textbf{Ours}"), ("null", "Null")):
-        strengths = sorted({r["strength"] for r in pooled if r["method"] == meth}, key=lambda s: float(s) if s else 0)
-        for s in strengths:
-            cell = {}
-            for direction in ("add", "remove"):
-                r = [x for x in pooled if x["method"] == meth and x["direction"] == direction and x["strength"] == s]
-                cell[direction] = (fmt(r[0]["success"], 2), fmt(r[0]["other"], 2)) if r else ("--", "--")
-            sname = "--" if meth == "null" else (("d=" if meth in ("RadEdit", "PRISM") else "s=") + s)
-            t.append(("\\rowcolor{gray!12} " if meth == "TTO" else "") + f"{name if s == strengths[0] else ''} & {sname} & {cell['add'][0]} & {cell['add'][1]} & {cell['remove'][0]} & {cell['remove'][1]} \\\\")
-        t.append("\\midrule" if meth != "null" else "")
-    t = [x for x in t if x != ""]
-    if t[-1] == "\\midrule":
-        t.pop()
-    return t + ["\\bottomrule", "\\end{tabular}" + ("}" if any("resizebox" in x for x in t) else ""), "\\end{table}", ""]
-
-
-tex += chexone_table()
 
 
 def ablation_table():
@@ -749,7 +684,7 @@ def ablation_table():
          + (" $^\\dagger$Final setting (50 steps, four transformations per step), strengths 1--16; Bias: confounding bias (signed covariate shift towards the "
             "training association, held-out RAD-DINO probes)." if (DATA / "ablations/pareto_adjust_add_xrv.json").exists() else "") + "}"
          "\\label{tab:ablations}", "\\setlength{\\tabcolsep}{4pt}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{llrrrrrr}", "\\toprule",
-         "Block & Variant & Reach XRV & Reach RAD & Leak & Unrel. & LPIPS & Bias \\\\", "\\midrule"]
+         "Block & Variant & Reach XRV$\\uparrow$ & Reach RAD$\\uparrow$ & Leak$\\downarrow$ & Unrel.$\\downarrow$ & LPIPS$\\downarrow$ & Bias$\\downarrow$ \\\\", "\\midrule"]
     for gi, (block, f, variants) in enumerate(groups):
         try:
             dx, dr = load(f"ablations/{f}_xrv.json"), load(f"ablations/{f}_raddino.json")
@@ -777,7 +712,7 @@ def adjustment_table():
          "in the training data, mean over the five covariates, in units of the real gaps) of our regression (13 findings + 5 covariates) and the target-only "
          "regression, at matched XRV effect; paired difference with patient-bootstrap 95\\% interval (2{,}000 draws) and the findings significant after Holm "
          "correction. Final setting.}\\label{tab:adjustment}", "\\begin{tabular}{llrrrrr}", "\\toprule",
-         "Data & Effect & Ours & Target only & Difference [95\\% CI] & $p$ & Holm \\\\", "\\midrule"]
+         "Data & Effect & Ours & Target only & Difference$\\downarrow$ [95\\% CI] & $p$ & Holm \\\\", "\\midrule"]
     for key, name in (("add", "p19, add"), ("remove", "p19, remove"), ("full", "full test set, add"), ("chexpert", "CheXpert, add")):
         d = load(f"ablations/pareto_adjust_{key}_xrv.json")
         for lv in (0.25, 0.5):
@@ -798,13 +733,13 @@ def reversibility_table():
     rev = load("reversibility.json")
     t = ["\\begin{table}[t]\\centering\\small", "\\caption{Reversibility (16 p19 rows per finding): edit, then the inverse edit from the edited image. "
          "LPIPS (AlexNet) of the round trip to the original (the null edit's own distance in brackets) and the XRV target change left over.}\\label{tab:reversibility}",
-         "\\begin{tabular}{llrr}", "\\toprule", "Method & Strength & LPIPS to original & XRV left over \\\\", "\\midrule"]
+         "\\begin{tabular}{llrr}", "\\toprule", "Method & Strength & LPIPS to original$\\downarrow$ & XRV left over$\\,{\\to}\\,0$ \\\\", "\\midrule"]
     for m in ("Ours", "RadEdit (masked)", "SDEdit", "DDIM inversion", "Latent Shift", "AE ridge + cov."):
         if m not in rev:
             continue
         for i, s in enumerate(sorted(rev[m], key=lambda s: float(s.split("=")[1]))):
             v = rev[m][s]
-            t.append(f"{m if i == 0 else ''} & {s} & {v['lpips-alex to original']:.3f} ({v['lpips-alex to original (reference)']:.3f}) & {v['xrv target shift']:+.3f} \\\\")
+            t.append(f"{DISPLAY.get(m, m) if i == 0 else ''} & {s} & {v['lpips-alex to original']:.3f} ({v['lpips-alex to original (reference)']:.3f}) & {v['xrv target shift']:+.3f} \\\\")
         t.append("\\midrule")
     t[-1] = "\\bottomrule"
     return t + ["\\end{tabular}", "\\end{table}", ""]
@@ -832,7 +767,7 @@ def shortcut_table():
 
 tex += shortcut_table()
 (OUT / "tables.tex").write_text("\n".join(tex))
-WIDE = {"pareto_main", "pareto_add_compact", "pareto_generalisation", "forest_contrasts", "chexone_front", "shortcut"}
+WIDE = {"pareto_main", "pareto_add_compact", "pareto_generalisation", "forest_contrasts", "shortcut"}
 figs = ["% generated by scripts/paper_assets.py; figures in figures/ (PDF, Latin Modern)", ""]
 for name, cap in CAPTIONS.items():
     w = "\\textwidth" if name in WIDE else "0.62\\textwidth"

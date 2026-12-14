@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest X-ray reader study</title>
+<style>
+  :root { --bg: #0d0f12; --panel: #171a1f; --line: #2a2f37; --ink: #e8eaed; --muted: #9aa3ad; --accent: #5aa9ff; --sel: #2f6fb8; --warn: #e0a84a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: var(--ink); background: #232830; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--sel); border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  .kbd { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header .title { font-weight: 600; }
+  .bar { flex: 1; height: 6px; background: #252a31; border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; }
+  .muted { color: var(--muted); }
+  main { display: flex; height: calc(100% - 49px); }
+  .viewer { flex: 1; display: flex; gap: 10px; padding: 10px; align-items: center; justify-content: center; min-width: 0; }
+  .imgbox { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .imgbox img { max-height: calc(100% - 26px); max-width: 100%; object-fit: contain; background: #000; cursor: zoom-in; image-rendering: auto; }
+  .imgbox .tag { font-weight: 700; letter-spacing: .08em; color: var(--muted); height: 26px; }
+  aside { width: 360px; border-left: 1px solid var(--line); background: var(--panel); padding: 14px; overflow-y: auto; }
+  aside h3 { margin: 14px 0 6px; font-size: 14px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .finding { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 3px 0; }
+  .finding > button:first-child { flex: 1; text-align: left; }
+  .side button { padding: 7px 9px; }
+  .scale button { flex: 1; padding: 8px 0; }
+  .anatomy { display: flex; flex-direction: column; gap: 4px; }
+  .anatomy button { text-align: left; display: flex; justify-content: space-between; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .wl { display: grid; grid-template-columns: 74px 1fr; gap: 4px 8px; align-items: center; font-size: 13px; }
+  .center { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+  .center input { font: inherit; padding: 7px; background: #11151a; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.96); display: none; align-items: center; justify-content: center; z-index: 10; }
+  .overlay img { max-width: 100vw; max-height: 100vh; object-fit: contain; }
+  .overlay .hint { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 13px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .practice { color: var(--warn); font-weight: 600; }
+  textarea { width: 100%; background: #11151a; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <span class="title">Chest X-ray reader study</span>
+  <span id="where" class="muted"></span>
+  <div class="bar"><div id="progress"></div></div>
+  <button id="restartTop" title="Delete the answers saved in this browser and begin again">Start over</button>
+  <button id="exportTop" title="Save your answers as a file">Download answers</button>
+</header>
+<main id="app"></main>
+<div class="overlay" id="overlay"><span class="hint">Full screen · Left/right arrow: switch image · Esc: close</span><img id="overlayImg" alt=""></div>
+
+<script>
+const STUDY = /*__STUDY__*/null;
+const KEY = "cxr-reader-study:" + (STUDY ? STUDY.version : "none");
+const SCALE_REAL = ["Definitely synthetic / edited", "Probably synthetic / edited", "Unsure", "Probably real", "Definitely real"];
+const SCALE_ANATOMY = ["Very poorly", "Poorly", "Moderately", "Well", "Very well"];
+const EXTRA = ["projection / positioning", "support devices", "other"];
+let state = load() || { reader: "", index: 0, answers: {}, started: null };
+let shownAt = performance.now(), shownIndex = -1;  // timer per item: reset only when a new item is shown, not on every re-render (each click re-renders)
+let wl = { b: 100, c: 100 };
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: answers stay in memory; download at the end */ } }
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "on") for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === "class") e.className = v; else e.setAttribute(k, v); }
+  for (const k of kids) e.append(k);
+  return e;
+}
+function items() { return STUDY.items; }
+function current() { return items()[state.index]; }
+function answer(item) { return state.answers[item.id] || (state.answers[item.id] = {}); }
+function filt() { return `brightness(${wl.b}%) contrast(${wl.c}%)`; }
+
+function progress() {
+  const n = items().length, done = Object.values(state.answers).filter(a => a.complete).length;
+  document.getElementById("progress").style.width = (100 * done / n) + "%";
+  const it = current();
+  document.getElementById("where").textContent = it ? `${it.block === "realism" ? "Part 1 of 2: single images" : "Part 2 of 2: image pairs"} · item ${state.index + 1} of ${n}` : "";
+}
+
+function start() {
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  if (!STUDY) { app.append(el("div", { class: "center" }, "No study data in this file.")); return; }
+  const box = el("div", { class: "center" });
+  box.innerHTML = `
+    <h2>Welcome, and thank you for helping</h2>
+    <p>There are two parts. All images are frontal chest radiographs. Some are unedited; others were changed by a computer program.
+    Please answer from your clinical impression; there is no time limit, but there is no need to deliberate long (about 10 s per single
+    image and 20-30 s per pair).</p>
+    <p><b>Part 1, single images.</b> Rate whether the radiograph is real or synthetic / edited (5 options; keys 1-5 answer and go on).</p>
+    <p><b>Part 2, image pairs.</b> Two images side by side. Tick every clinically relevant difference you see between them; for each finding
+    you tick, say which side shows <i>more</i> of it. Then rate how well the remaining anatomical structures match between the two images.
+    Some pairs show no difference at all; "no relevant difference" is a valid answer. The first few pairs are practice.</p>
+    <p class="note">Viewing aids: brightness / contrast sliders (right panel), click an image for full screen (arrow keys switch between the two
+    images of a pair). Answers are saved in this browser automatically; you can close the page and continue later.
+    When you finish (or stop), press <b>Download answers</b> and send the file back.</p>`;
+  const name = el("input", { placeholder: "Your initials", value: state.reader || "" });
+  const go = el("button", { class: "on", on: { click: () => { state.reader = name.value.trim() || "reader"; state.started = state.started || new Date().toISOString(); persist(); render(); } } },
+    Object.keys(state.answers).length ? "Continue where I stopped" : "Start");
+  box.append(el("p", {}, "Initials: ", name, " ", go));
+  if (Object.keys(state.answers).length) box.append(el("p", { class: "note" }, `Saved progress found: ${Object.values(state.answers).filter(a => a.complete).length} answered. `,
+    el("button", { on: { click: restart } }, "Start over instead")));
+  app.append(box);
+  progress();
+}
+
+function wlPanel() {
+  const p = el("div");
+  p.append(el("h3", {}, "Viewing"));
+  const g = el("div", { class: "wl" });
+  for (const [k, label] of [["b", "Brightness"], ["c", "Contrast"]]) {
+    const r = el("input", { type: "range", min: "40", max: "220", value: String(wl[k]) });
+    r.addEventListener("input", () => { wl[k] = +r.value; document.querySelectorAll("img.cxr").forEach(i => i.style.filter = filt()); });
+    g.append(el("span", {}, label), r);
+  }
+  p.append(g, el("div", { class: "row" }, el("button", { on: { click: () => { wl = { b: 100, c: 100 }; render(); } } }, "Reset")));
+  return p;
+}
+
+function imageBox(src, tag, which) {
+  const img = el("img", { class: "cxr", src: "images/" + src, alt: tag || "radiograph" });
+  img.style.filter = filt();
+  img.addEventListener("click", () => openOverlay(which));
+  return el("div", { class: "imgbox", style: tag ? "width:50%" : "width:100%" }, el("div", { class: "tag" }, tag || ""), img);
+}
+
+let overlaySide = null;
+function openOverlay(which) {
+  const it = current(); overlaySide = which;
+  const src = it.block === "realism" ? it.image : it[which];
+  const o = document.getElementById("overlay"), im = document.getElementById("overlayImg");
+  im.src = "images/" + src; im.style.filter = filt(); o.style.display = "flex";
+}
+function closeOverlay() { document.getElementById("overlay").style.display = "none"; overlaySide = null; }
+document.getElementById("overlay").addEventListener("click", closeOverlay);
+
+function nav() {
+  return el("div", { class: "row", style: "margin-top:18px" },
+    el("button", { on: { click: back }, ...(state.index === 0 ? { disabled: "" } : {}) }, "Back", el("span", { class: "kbd" }, "Backspace")),
+    el("button", { id: "next", class: "on", on: { click: next } }, "Next", el("span", { class: "kbd" }, "Enter")));
+}
+function flagBox(a) {
+  const t = el("textarea", { rows: "2", placeholder: "Optional comment (e.g. image problem)" });
+  t.value = a.comment || "";
+  t.addEventListener("input", () => { a.comment = t.value; persist(); });
+  return el("div", {}, el("h3", {}, "Comment"), t);
+}
+
+function render() {
+  closeOverlay();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  if (state.index >= items().length) return finish();
+  const it = current(), a = answer(it);
+  if (it.block === "pairs" && state.index > 0 && items()[state.index - 1].block === "realism" && !a.seenBreak) {
+    const box = el("div", { class: "center" });
+    box.innerHTML = `<h2>Part 1 done. Part 2: image pairs</h2><p>Now two images are shown side by side. Tick every clinically relevant difference;
+      for each finding, choose the side that shows <i>more</i> of it (more fluid, larger heart, more collapse, and so on).
+      Then rate how well the remaining anatomical structures match between the two images. A short break is fine here.</p>`;
+    box.append(el("button", { class: "on", on: { click: () => { a.seenBreak = true; persist(); render(); } } }, "Continue to part 2"));
+    app.append(box); progress(); return;
+  }
+  if (state.index !== shownIndex) { shownAt = performance.now(); shownIndex = state.index; }
+  const viewer = el("div", { class: "viewer" });
+  const side = el("aside");
+  if (it.block === "realism") {
+    viewer.append(imageBox(it.image, "", "image"));
+    side.append(el("h3", {}, "Is this radiograph real, or synthetic / edited?"));
+    const scale = el("div", { class: "row scale" });
+    SCALE_REAL.forEach((label, i) => scale.append(el("button", { class: a.realism === i + 1 ? "on" : "", title: label, on: { click: () => { setRealism(i + 1); } } }, String(i + 1))));
+    side.append(scale, el("div", { class: "scale-labels" }, el("span", {}, "1 synthetic"), el("span", {}, "5 real")));
+    side.append(el("p", { class: "note" }, SCALE_REAL.map((s, i) => `${i + 1}: ${s}`).join(" · ")));
+  } else {
+    if (it.practice) side.append(el("p", { class: "practice" }, "Practice pair (not scored)"));
+    viewer.append(imageBox(it.left, "LEFT", "left"), imageBox(it.right, "RIGHT", "right"));
+    a.diff = a.diff || {};
+    side.append(el("h3", {}, "1. Clinically relevant differences"), el("p", { class: "note" }, "Tick all that apply; for each finding choose the side that shows more of it."));
+    const list = el("div");
+    for (const f of [...STUDY.findings, ...EXTRA]) {
+      const isFinding = STUDY.findings.includes(f);
+      const on = f in a.diff;
+      const row = el("div", { class: "finding" });
+      row.append(el("button", { class: on ? "on" : "", on: { click: () => { if (on) delete a.diff[f]; else { a.diff[f] = isFinding ? null : "n/a"; delete a.none; } persist(); render(); } } }, f));
+      if (on && isFinding) {
+        const s = el("div", { class: "row side" });
+        for (const sd of ["left", "right"]) s.append(el("button", { class: a.diff[f] === sd ? "on" : "", on: { click: () => { a.diff[f] = sd; persist(); render(); } } }, sd === "left" ? "L more" : "R more"));
+        row.append(s);
+      }
+      list.append(row);
+    }
+    list.append(el("div", { class: "finding" }, el("button", { class: a.none ? "on" : "", on: { click: () => { a.none = !a.none; if (a.none) a.diff = {}; persist(); render(); } } }, "no relevant difference")));
+    side.append(list);
+    side.append(el("h3", {}, "2. Apart from the differences you marked, how well do the remaining anatomical structures match between the two images?"));
+    const scale = el("div", { class: "anatomy" });
+    SCALE_ANATOMY.forEach((label, i) => scale.append(el("button", { class: a.anatomy === i + 1 ? "on" : "", on: { click: () => { a.anatomy = i + 1; persist(); render(); } } },
+      label, el("span", { class: "kbd" }, String(i + 1)))));
+    side.append(scale);
+  }
+  side.append(nav(), wlPanel(), flagBox(a));
+  app.append(viewer, side);
+  const ok = complete(it, a);
+  document.getElementById("next").disabled = !ok;
+  progress();
+}
+
+function complete(it, a) {
+  if (it.block === "realism") return !!a.realism;
+  const findingsOk = Object.entries(a.diff || {}).every(([f, v]) => v !== null);
+  return !!a.anatomy && (a.none || Object.keys(a.diff || {}).length > 0) && findingsOk;
+}
+function stamp(it, a) { const now = performance.now(); a.ms = (a.ms || 0) + Math.round(now - shownAt); shownAt = now; a.complete = complete(it, a); a.at = new Date().toISOString(); persist(); }
+function setRealism(v) { const it = current(), a = answer(it); a.realism = v; stamp(it, a); state.index++; persist(); render(); }
+function next() { const it = current(), a = answer(it); if (!complete(it, a)) return; stamp(it, a); state.index++; persist(); render(); }
+function back() { if (state.index === 0) return; const it = current(); if (it) stamp(it, answer(it)); state.index--; persist(); render(); }
+
+function finish() {
+  const app = document.getElementById("app");
+  const box = el("div", { class: "center" });
+  box.innerHTML = `<h2>All done. Thank you!</h2><p>Please press <b>Download answers</b> and send the file (a .csv) back. Your answers also stay saved in this browser.</p>`;
+  box.append(el("button", { class: "on", on: { click: exportCsv } }, "Download answers"), " ", el("button", { on: { click: () => { state.index = items().length - 1; persist(); render(); } } }, "Review the last item"));
+  app.innerHTML = ""; app.append(box); progress();
+}
+
+function exportCsv() {
+  const head = ["reader", "item", "position", "block", "practice", "realism (1 synthetic - 5 real)", "none", ...STUDY.findings.map(f => "diff: " + f), ...EXTRA.map(f => "diff: " + f), "anatomy match (1 very poorly - 5 very well)", "complete", "time (s)", "answered at", "comment"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [head.map(q).join(",")];
+  items().forEach((it, i) => {
+    const a = state.answers[it.id] || {}, d = a.diff || {};
+    lines.push([state.reader, it.id, i + 1, it.block, it.practice ? 1 : 0, a.realism ?? "", a.none ? 1 : 0,
+      ...STUDY.findings.map(f => f in d ? d[f] : ""), ...EXTRA.map(f => f in d ? 1 : ""), a.anatomy ?? "", a.complete ? 1 : 0,
+      a.ms ? (a.ms / 1000).toFixed(1) : "", a.at ?? "", a.comment ?? ""].map(q).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const link = el("a", { href: URL.createObjectURL(blob), download: `answers_${STUDY.version}_${state.reader || "reader"}_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.csv` });
+  document.body.append(link); link.click(); link.remove();
+}
+document.getElementById("exportTop").addEventListener("click", exportCsv);
+function restart() {
+  if (!confirm("Start over? This deletes every answer saved for this study in this browser. Download your answers first if you want to keep them.")) return;
+  try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable: in-memory state is reset below */ }
+  state = { reader: "", index: 0, answers: {}, started: null };
+  wl = { b: 100, c: 100 };
+  closeOverlay();
+  start();
+}
+document.getElementById("restartTop").addEventListener("click", restart);
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+  const it = current();
+  if (document.getElementById("overlay").style.display === "flex") {
+    if (e.key === "Escape") closeOverlay();
+    if (it && it.block === "pairs" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) openOverlay(e.key === "ArrowLeft" ? "left" : "right");
+    return;
+  }
+  if (!it || !state.reader) return;
+  if (it.block === "realism" && /^[1-5]$/.test(e.key)) setRealism(+e.key);
+  else if (it.block === "pairs" && /^[1-5]$/.test(e.key)) { answer(it).anatomy = +e.key; persist(); render(); }
+  else if (e.key === "Enter") next();
+  else if (e.key === "Backspace") { e.preventDefault(); back(); }
+});
+
+if (state.reader && state.started) render(); else start();
+</script>
+</body>
+</html>

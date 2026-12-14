@@ -11,8 +11,8 @@
 #          residual output: --residual_reverse)
 #   gen14  GPUs 0-3: CheXpert validation (n 64, s 1 2 4 8): MIMIC directions (transfer) and CheXpert refit
 #   eval: waits for both, then residual variants, judges (one per protocol, GPUs 0-3 in parallel), the
-#          contrasts (|leak| RAD-DINO at 25% of the real XRV gap, patient bootstrap), Pareto figures, the CheXOne
-#          report judge over all strengths, and reader-study packet v4
+#          contrasts (|leak| RAD-DINO at 25% of the real XRV gap, patient bootstrap), Pareto figures, and
+#          reader-study packet v4
 # p19 add: the step-ablation runs tto-steps50-lr003-p19-{a,b} already are the final configuration (same rows,
 # s 1 2 4 8, 50 steps, lr 0.003) and are used as they are. Their rows also selected the step count (the selection
 # was for cost: 50 steps was nominally slightly worse than 200 there); the full test set and CheXpert are the
@@ -27,7 +27,6 @@
 set -u
 STAGE=$1
 R=${CFX_RUNS:?set CFX_RUNS to an absolute directory outside the repository}; C=${CFX_CODE:-$PWD}; PY=${CFX_PY:-python}
-V=${RADGRAPH_PY:-python}  # CheXOne / RadGraph environment (scripts/vlm_reports.py)
 TAU0=$R/rae-medsiglip-xl-tau0-ft-v1/best_ema.pt
 A=("Pleural Effusion" Edema Cardiomegaly); B=(Atelectasis Consolidation Pneumothorax)
 ADD=(tto-steps50-lr003-p19-a tto-steps50-lr003-p19-b)
@@ -178,24 +177,17 @@ eval)
     --methods "$OURS=ours (MIMIC directions)" "Refit|TTO optimised (residual)=ours (CheXpert refit)" "RadEdit|RadEdit (masked)=RadEdit (masked)" \
               "Diffusion|SDEdit (residual)=SDEdit" "Diffusion|DDIM inversion (residual)=DDIM inversion" "LS-xrv|latent shift=Latent Shift (XRV)" "LS-xrv|AE ridge + cov.=AE ridge + cov."
 
-  # CheXOne report judge over every strength (Pareto front), p19, our final runs vs the same baselines as before
-  mkdir -p $R/vlm-reports
-  step env CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false $V -u scripts/vlm_reports.py --all_settings \
-    TTO=$R/res-${ADD[0]} TTO=$R/res-${ADD[1]} TTO=$R/res-rm-tto50-p19-a TTO=$R/res-rm-tto50-p19-b \
-    RadEdit=$R/res-baselines-radedit-p19 RadEdit=$R/res-rm-radedit-p19 LS=$R/baselines-latent-p19 LS=$R/rm-latent-p19 \
-    --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "LS|latent shift" --out $R/vlm-reports/final_all_settings.json > $R/vlm-reports/final_all_settings.log 2>&1
-  step $V scripts/vlm_pareto.py $R/vlm-reports/final_all_settings.json --out $R/figures/final_pareto_chexone > $R/vlm-reports/final_pareto.log 2>&1
-
   # reader-study packet v4 (as v3, final runs; practice pairs are unscored and come from the earlier full-test run,
   # which holds every target in one run directory). Never overwritten: a rebuild needs a new version directory.
   RS=$R/reader-study-v4
+  PRACTICE=(); [ -d $R/full-tto ] && PRACTICE=(--practice_run $R/full-tto --practice_setting "optimised s=2")  # no script here creates full-tto: without it, no practice pairs
   if [ -e $RS ] && ! { [ -f $RS/packet/index.html ] && [ -f $RS/key/key.csv ]; }; then  # an interrupted build: set aside, never reused
     mv $RS $RS.incomplete-$(date +%Y%m%d-%H%M%S)
   fi
   if [ -e $RS ]; then echo "reader-study-v4 exists and is complete: kept as it is"; else
     step $PY scripts/reader_study.py TTO=$R/res-${ADD[0]} TTO=$R/res-${ADD[1]} TTO=$R/res-rm-tto50-p19-a TTO=$R/res-rm-tto50-p19-b \
       RadEdit=$R/res-baselines-radedit-p19 RadEdit=$R/res-rm-radedit-p19 LS=$R/baselines-latent-p19 LS=$R/rm-latent-p19 \
-      --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "LS|latent shift" --level 0.8 --practice_run $R/full-tto --practice_setting "optimised s=2" \
+      --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "LS|latent shift" --level 0.8 ${PRACTICE[@]+"${PRACTICE[@]}"} \
       --out $R/reader-study-v4 > $E/reader_study.txt 2>&1
   fi
   if [ $FAIL = 0 ]; then touch $E/DONE $R/final-eval.DONE; echo "eval: all ok"; else echo "eval: finished with failures"; exit 1; fi

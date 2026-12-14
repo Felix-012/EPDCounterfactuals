@@ -48,8 +48,7 @@ def chexpert_uncertain(study_ids: list[int]) -> torch.Tensor:
 
 def load(split: str = "train") -> dict:
     """images: n x 1152 MedSigLIP-448 pooled embeddings (float64); labels: n x 14 CheXpert
-    positives; chexone: n x 185 CheXOne p(yes) asked of the image (label-free concepts;
-    train only); paths, study_ids, subject_ids.
+    positives; uncertain: n x 14 labeler-uncertain flags; paths, study_ids, subject_ids.
     split "train": the 10,000 cached studies of the official train split; "test": the 2,210
     cached studies of the official test split (disjoint patients)."""
     folder = DATA if split == "train" else TEST_DATA
@@ -65,13 +64,6 @@ def load(split: str = "train") -> dict:
         "study_ids": study_ids,
         "subject_ids": subject_ids,
     }
-    if split == "train":
-        # CheXOne p(yes) for 185 curated questions, asked of the image / of the report text
-        chexone = torch.load(folder / "concept_probs_images_StanfordAIMI--CheXOne_xray_pubmed_curated.pt", weights_only=False)
-        report = torch.load(folder / "concept_probs_report_StanfordAIMI--CheXOne_xray_pubmed_curated.pt", weights_only=False)
-        assert chexone["questions"] == report["questions"]
-        out["chexone"], out["chexone_report"] = chexone["probs"].double(), report["probs"].double()
-        out["questions"] = list(chexone["questions"])
     return out
 
 

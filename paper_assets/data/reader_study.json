@@ -1,0 +1,132 @@
+{
+ "unanswered": 0,
+ "edit pairs": {
+  "PRISM|PRISM (residual)": {
+   "method": "PRISM (residual)",
+   "n": 36,
+   "selective": 0.2222222222222222,
+   "selective CI": [
+    0.11716192974839595,
+    0.38085019827859085
+   ],
+   "intended": 0.3888888888888889,
+   "intended CI": [
+    0.24784655417822943,
+    0.5513582970325652
+   ],
+   "detected": 0.3888888888888889,
+   "support devices change": 0.2777777777777778,
+   "direction correct | detected": 1.0,
+   "off-target": 0.5555555555555556,
+   "acquisition change": 0.05555555555555555,
+   "anatomy (mean 1-5)": 3.4166666666666665
+  },
+  "RadEdit|RadEdit (masked) (residual)": {
+   "method": "RadEdit (masked) (residual)",
+   "n": 36,
+   "selective": 0.19444444444444445,
+   "selective CI": [
+    0.09752972019453349,
+    0.350283620635152
+   ],
+   "intended": 0.3055555555555556,
+   "intended CI": [
+    0.18004270282805354,
+    0.46856578679083716
+   ],
+   "detected": 0.3333333333333333,
+   "support devices change": 0.08333333333333333,
+   "direction correct | detected": 0.9166666666666666,
+   "off-target": 0.8055555555555556,
+   "acquisition change": 0.027777777777777776,
+   "anatomy (mean 1-5)": 4.083333333333333
+  },
+  "TTO|TTO optimised (residual)": {
+   "method": "TTO optimised (residual)",
+   "n": 36,
+   "selective": 0.3055555555555556,
+   "selective CI": [
+    0.18004270282805354,
+    0.46856578679083716
+   ],
+   "intended": 0.3333333333333333,
+   "intended CI": [
+    0.20214424774586046,
+    0.49666302907033155
+   ],
+   "detected": 0.3333333333333333,
+   "support devices change": 0.0,
+   "direction correct | detected": 1.0,
+   "off-target": 0.6666666666666666,
+   "acquisition change": 0.0,
+   "anatomy (mean 1-5)": 4.166666666666667
+  }
+ },
+ "contrasts": {
+  "PRISM|PRISM (residual)": {
+   "pairs": 36,
+   "ours only": 8,
+   "baseline only": 5,
+   "selective difference": 0.08333333333333333,
+   "McNemar p": 0.5810546875,
+   "intended difference": -0.05555555555555555,
+   "McNemar p (intended)": 0.7744140625,
+   "anatomy: mean difference": 0.75,
+   "Wilcoxon p": 0.0008443529325054234,
+   "McNemar p (Holm)": 0.847900390625,
+   "Wilcoxon p (Holm)": 0.0016887058650108468,
+   "McNemar p (intended, Holm)": 1.0
+  },
+  "RadEdit|RadEdit (masked) (residual)": {
+   "pairs": 36,
+   "ours only": 9,
+   "baseline only": 5,
+   "selective difference": 0.1111111111111111,
+   "McNemar p": 0.4239501953125,
+   "intended difference": 0.027777777777777776,
+   "McNemar p (intended)": 1.0,
+   "anatomy: mean difference": 0.08333333333333333,
+   "Wilcoxon p": 0.6594429674976494,
+   "McNemar p (Holm)": 0.847900390625,
+   "Wilcoxon p (Holm)": 0.6594429674976494,
+   "McNemar p (intended, Holm)": 1.0
+  }
+ },
+ "null pairs: any difference reported": 0.0,
+ "longitudinal: change detected with correct side": 0.2,
+ "intra-rater kappa (target detected)": 0.75,
+ "intra-rater weighted kappa (anatomy 1-5)": 0.524390243902439,
+ "realism": {
+  "real (unedited)": {
+   "n": 20,
+   "mean": 2.9
+  },
+  "PRISM|PRISM (residual)": {
+   "n": 6,
+   "mean": 2.5,
+   "AUC real vs edited": 0.5916666666666667,
+   "AUC CI": [
+    0.35,
+    0.8166666666666667
+   ]
+  },
+  "RadEdit|RadEdit (masked) (residual)": {
+   "n": 6,
+   "mean": 2.1666666666666665,
+   "AUC real vs edited": 0.6625,
+   "AUC CI": [
+    0.4166666666666667,
+    0.875
+   ]
+  },
+  "TTO|TTO optimised (residual)": {
+   "n": 6,
+   "mean": 3.1666666666666665,
+   "AUC real vs edited": 0.425,
+   "AUC CI": [
+    0.18322916666666667,
+    0.6666666666666666
+   ]
+  }
+ }
+}

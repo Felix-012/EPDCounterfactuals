@@ -10,12 +10,11 @@
 # which targets a run holds, so the rows are the same) for a shared job queue over all free GPUs.
 #   bash scripts/final_eot4.sh worker <gpu>    (detached: setsid nohup ... > <runs>/final-e4-worker-<host>-<gpu>.log 2>&1 < /dev/null &)
 #   bash scripts/final_eot4.sh eval            (GPUs 0-3: waits for every job; residuals, judges, contrasts, Pareto,
-#                                               related-work judge, CheXOne report judge, reader-study packet v5)
+#                                               related-work judge, reader-study packet v6)
 # A worker killed mid-job leaves its lock (<runs>/final-e4-queue/<job>.lock): remove the lock and the partial run by hand.
 set -u
 STAGE=$1
 R=${CFX_RUNS:?set CFX_RUNS to an absolute directory outside the repository}; C=${CFX_CODE:-$PWD}; PY=${CFX_PY:-python}
-V=${RADGRAPH_PY:-python}  # CheXOne / RadGraph environment (scripts/vlm_reports.py)
 TAU0=$R/rae-medsiglip-xl-tau0-ft-v1/best_ema.pt
 Q=$R/final-e4-queue; E=$R/eval-final-e4
 A=("Pleural Effusion" Edema Cardiomegaly); B=(Atelectasis Consolidation Pneumothorax)
@@ -173,20 +172,17 @@ eval)
     --methods "$OURS=ours (MIMIC directions)" "Refit|TTO optimised (residual)=ours (CheXpert refit)" "RadEdit|RadEdit (masked)=RadEdit (masked)" \
               "Diffusion|SDEdit (residual)=SDEdit" "Diffusion|DDIM inversion (residual)=DDIM inversion" "LS-xrv|latent shift=Latent Shift (XRV)" "LS-xrv|AE ridge + cov.=AE ridge + cov."
 
-  # CheXOne report judge over every strength, p19, the eot4 runs vs the same baselines as before
-  mkdir -p $R/vlm-reports
-  step env CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false $V -u scripts/vlm_reports.py --all_settings $TADD $TRM \
-    RadEdit=$R/res-baselines-radedit-p19 RadEdit=$R/res-rm-radedit-p19 LS=$R/baselines-latent-p19 LS=$R/rm-latent-p19 \
-    --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "LS|latent shift" --out $R/vlm-reports/final_e4_all_settings.json > $R/vlm-reports/final_e4_all_settings.log 2>&1
-  step $V scripts/vlm_pareto.py $R/vlm-reports/final_e4_all_settings.json --out $R/figures/final-e4_pareto_chexone > $R/vlm-reports/final_e4_pareto.log 2>&1
-
-  # reader-study packet v5 (as v4, eot4 runs); never overwritten: a rebuild needs a new version directory
-  RS=$R/reader-study-v5
+  # reader-study packet v6 (the paper's study: ours, RadEdit and PRISM at 0.8 of the real XRV gap, p19); never overwritten:
+  # a rebuild needs a new version directory
+  RS=$R/reader-study-v6
   rs_complete() { [ -f $RS/packet/index.html ] && [ -f $RS/key/key.csv ] && [ -n "$(find $RS -name PROTOCOL.md)" ] && [ -n "$(find $RS -name operating_points.json)" ]; }
+  # practice pairs (unscored) come from full-tto, an earlier run of ours on the full test set with all six findings in one
+  # directory; no script here creates it: without it the packet has no practice pairs (the scored items are unchanged)
+  PRACTICE=(); [ -d $R/full-tto ] && PRACTICE=(--practice_run $R/full-tto --practice_setting "optimised s=2")
   if [ -e $RS ] && ! rs_complete; then mv $RS $RS.incomplete-$(date +%Y%m%d-%H%M%S); fi
-  if [ -e $RS ]; then echo "reader-study-v5 exists and is complete: kept as it is"; else
-    step $PY scripts/reader_study.py $TADD $TRM RadEdit=$R/res-baselines-radedit-p19 RadEdit=$R/res-rm-radedit-p19 LS=$R/baselines-latent-p19 LS=$R/rm-latent-p19 \
-      --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "LS|latent shift" --level 0.8 --practice_run $R/full-tto --practice_setting "optimised s=2" \
+  if [ -e $RS ]; then echo "reader-study-v6 exists and is complete: kept as it is"; else
+    step $PY scripts/reader_study.py $TADD $TRM RadEdit=$R/res-baselines-radedit-p19 RadEdit=$R/res-rm-radedit-p19 $PR_ADD $PR_RM \
+      --methods "$OURS" "RadEdit|RadEdit (masked) (residual)" "PRISM|PRISM (residual)" --level 0.8 ${PRACTICE[@]+"${PRACTICE[@]}"} \
       --out $RS > $E/reader_study.txt 2>&1
   fi
   if [ $FAIL = 0 ]; then touch $E/DONE $R/final-e4-eval.DONE; echo "eval: all ok"; else echo "eval: finished with failures"; exit 1; fi
