@@ -62,7 +62,8 @@ const SCALE_REAL = ["Definitely synthetic / edited", "Probably synthetic / edite
 const SCALE_ANATOMY = ["Very poorly", "Poorly", "Moderately", "Well", "Very well"];
 const EXTRA = ["projection / positioning", "support devices", "other"];
 let state = load() || { reader: "", index: 0, answers: {}, started: null };
-let shownAt = performance.now(), shownIndex = -1;  // timer per item: reset only when a new item is shown, not on every re-render (each click re-renders)
+let shownAt = performance.now(), shownIndex = -1;  // timer of the item on screen (shownIndex; -1: a break / end / start screen): reset only when a new
+// item is shown, not on every re-render (each click re-renders); paused while the tab is hidden
 let wl = { b: 100, c: 100 };
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -166,7 +167,7 @@ function render() {
       for each finding, choose the side that shows <i>more</i> of it (more fluid, larger heart, more collapse, and so on).
       Then rate how well the remaining anatomical structures match between the two images. A short break is fine here.</p>`;
     box.append(el("button", { class: "on", on: { click: () => { a.seenBreak = true; persist(); render(); } } }, "Continue to part 2"));
-    app.append(box); progress(); return;
+    shownIndex = -1; app.append(box); progress(); return;
   }
   if (state.index !== shownIndex) { shownAt = performance.now(); shownIndex = state.index; }
   const viewer = el("div", { class: "viewer" });
@@ -216,12 +217,18 @@ function complete(it, a) {
   const findingsOk = Object.entries(a.diff || {}).every(([f, v]) => v !== null);
   return !!a.anatomy && (a.none || Object.keys(a.diff || {}).length > 0) && findingsOk;
 }
-function stamp(it, a) { const now = performance.now(); a.ms = (a.ms || 0) + Math.round(now - shownAt); shownAt = now; a.complete = complete(it, a); a.at = new Date().toISOString(); persist(); }
+function flush() {  // add the time since shownAt to the item on screen, if one is
+  const it = current(); if (!it || shownIndex !== state.index) return;
+  const now = performance.now(), a = answer(it); a.ms = (a.ms || 0) + Math.round(now - shownAt); shownAt = now; persist();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); else shownAt = performance.now(); });
+function stamp(it, a) { flush(); a.complete = complete(it, a); a.at = new Date().toISOString(); persist(); }
 function setRealism(v) { const it = current(), a = answer(it); a.realism = v; stamp(it, a); state.index++; persist(); render(); }
 function next() { const it = current(), a = answer(it); if (!complete(it, a)) return; stamp(it, a); state.index++; persist(); render(); }
-function back() { if (state.index === 0) return; const it = current(); if (it) stamp(it, answer(it)); state.index--; persist(); render(); }
+function back() { if (state.index === 0) return; const it = current(); if (it && shownIndex === state.index) stamp(it, answer(it)); state.index--; persist(); render(); }
 
 function finish() {
+  shownIndex = -1;
   const app = document.getElementById("app");
   const box = el("div", { class: "center" });
   box.innerHTML = `<h2>All done. Thank you!</h2><p>Please press <b>Download answers</b> and send the file (a .csv) back. Your answers also stay saved in this browser.</p>`;
@@ -230,6 +237,7 @@ function finish() {
 }
 
 function exportCsv() {
+  flush();  // include the current visit
   const head = ["reader", "item", "position", "block", "practice", "realism (1 synthetic - 5 real)", "none", ...STUDY.findings.map(f => "diff: " + f), ...EXTRA.map(f => "diff: " + f), "anatomy match (1 very poorly - 5 very well)", "complete", "time (s)", "answered at", "comment"];
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines = [head.map(q).join(",")];
@@ -248,6 +256,7 @@ function restart() {
   if (!confirm("Start over? This deletes every answer saved for this study in this browser. Download your answers first if you want to keep them.")) return;
   try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable: in-memory state is reset below */ }
   state = { reader: "", index: 0, answers: {}, started: null };
+  shownIndex = -1;
   wl = { b: 100, c: 100 };
   closeOverlay();
   start();

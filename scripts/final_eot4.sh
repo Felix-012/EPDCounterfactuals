@@ -177,7 +177,8 @@ eval)
   RS=$R/reader-study-v6
   rs_complete() { [ -f $RS/packet/index.html ] && [ -f $RS/key/key.csv ] && [ -n "$(find $RS -name PROTOCOL.md)" ] && [ -n "$(find $RS -name operating_points.json)" ]; }
   # practice pairs (unscored) come from full-tto, an earlier run of ours on the full test set with all six findings in one
-  # directory; no script here creates it: without it the packet has no practice pairs (the scored items are unchanged)
+  # directory; no script here creates it. Without it the packet has no practice pairs, and as the later controls are drawn
+  # from the same random sequence, it is a valid packet but not the paper's v6
   PRACTICE=(); [ -d $R/full-tto ] && PRACTICE=(--practice_run $R/full-tto --practice_setting "optimised s=2")
   if [ -e $RS ] && ! rs_complete; then mv $RS $RS.incomplete-$(date +%Y%m%d-%H%M%S); fi
   if [ -e $RS ]; then echo "reader-study-v6 exists and is complete: kept as it is"; else

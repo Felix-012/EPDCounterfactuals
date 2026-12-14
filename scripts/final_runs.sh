@@ -180,8 +180,9 @@ eval)
   # reader-study packet v4 (as v3, final runs; practice pairs are unscored and come from the earlier full-test run,
   # which holds every target in one run directory). Never overwritten: a rebuild needs a new version directory.
   RS=$R/reader-study-v4
-  PRACTICE=(); [ -d $R/full-tto ] && PRACTICE=(--practice_run $R/full-tto --practice_setting "optimised s=2")  # no script here creates full-tto: without it, no practice pairs
-  if [ -e $RS ] && ! { [ -f $RS/packet/index.html ] && [ -f $RS/key/key.csv ]; }; then  # an interrupted build: set aside, never reused
+  PRACTICE=(); [ -d $R/full-tto ] && PRACTICE=(--practice_run $R/full-tto --practice_setting "optimised s=2")  # no script here creates full-tto: without it, no practice pairs (and different random controls)
+  rs_complete() { [ -f $RS/packet/index.html ] && [ -f $RS/key/key.csv ] && [ -n "$(find $RS -name PROTOCOL.md)" ] && [ -n "$(find $RS -name operating_points.json)" ]; }
+  if [ -e $RS ] && ! rs_complete; then  # an interrupted build: set aside, never reused
     mv $RS $RS.incomplete-$(date +%Y%m%d-%H%M%S)
   fi
   if [ -e $RS ]; then echo "reader-study-v4 exists and is complete: kept as it is"; else
